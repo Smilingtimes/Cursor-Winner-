@@ -48,10 +48,21 @@ export async function fetchMapsData(intake: Intake): Promise<MapsDataResponse> {
   return res.json()
 }
 
+async function parseApiError(res: Response, fallback: string): Promise<string> {
+  try {
+    const data = (await res.json()) as { error?: string; hint?: string }
+    const parts = [data.error ?? fallback, data.hint].filter(Boolean)
+    return `${parts.join(' — ')} (HTTP ${res.status})`
+  } catch {
+    return `${fallback} (HTTP ${res.status})`
+  }
+}
+
 async function initResearchJob(): Promise<string> {
   const res = await fetch(`${FN}/research-init`, { method: 'POST' })
-  if (!res.ok) throw new Error('Failed to start research job')
+  if (!res.ok) throw new Error(await parseApiError(res, 'Failed to start research job'))
   const data = (await res.json()) as { jobId: string }
+  if (!data.jobId) throw new Error('research-init returned no jobId')
   return data.jobId
 }
 

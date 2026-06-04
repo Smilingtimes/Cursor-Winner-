@@ -46,6 +46,17 @@ Enable in Google Cloud: **Geocoding API**, **Places API**, **Maps JavaScript API
 4. Add env vars above
 5. `research-start` is a **background function** (up to ~15 min on paid plans)
 
+### Production diagnostic
+
+Open `https://YOUR-SITE.netlify.app/.netlify/functions/diagnostics` — checks API keys and Netlify Blobs read/write.
+
+If you see **"Failed to start research job"** / demo data mode:
+
+1. Visit `/diagnostics` and fix any `netlify_blobs: false` result
+2. Ensure **Netlify Blobs** is enabled for the site (Storage → Blobs)
+3. If Blobs still fail, add `SITE_ID` + `NETLIFY_BLOB_STORE_TOKEN` (personal access token with Blobs scope) in env vars
+4. Redeploy after env changes
+
 ### Smoke test
 
 - Landing + **View Sample Report** → full dashboards (no keys)

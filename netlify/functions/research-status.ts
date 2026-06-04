@@ -17,10 +17,10 @@ export const handler: Handler = async (event) => {
   }
 
   try {
-    const job = await getJob(jobId)
+    const job = await getJob(jobId, event)
     if (!job) {
       return {
-        statusCode: 404,
+        statusCode: 200,
         headers: corsHeaders,
         body: JSON.stringify({ status: 'pending', message: 'Job not found yet' }),
       }
@@ -37,10 +37,12 @@ export const handler: Handler = async (event) => {
       }),
     }
   } catch (e) {
+    const message = e instanceof Error ? e.message : 'Status check failed'
+    console.error('research-status error:', message)
     return {
       statusCode: 500,
       headers: corsHeaders,
-      body: JSON.stringify({ error: e instanceof Error ? e.message : 'Status check failed' }),
+      body: JSON.stringify({ error: message }),
     }
   }
 }
