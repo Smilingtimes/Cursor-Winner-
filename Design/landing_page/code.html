@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LocalEdge AI - Market Validation Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#f7fff2",
+                    "secondary-fixed": "#e6deff",
+                    "surface-container": "#f0edec",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "outline": "#717786",
+                    "on-secondary-container": "#300491",
+                    "surface-variant": "#e5e2e1",
+                    "on-surface-variant": "#414755",
+                    "on-error-container": "#93000a",
+                    "secondary": "#6249c2",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "on-secondary-fixed": "#1d0061",
+                    "tertiary-container": "#008733",
+                    "surface-container-high": "#ebe7e7",
+                    "primary-container": "#0070eb",
+                    "on-primary-fixed": "#001a41",
+                    "primary-fixed": "#d8e2ff",
+                    "background": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "inverse-surface": "#313030",
+                    "surface-dim": "#dcd9d9",
+                    "primary": "#0058bc",
+                    "tertiary-fixed": "#72fe88",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-tertiary-fixed": "#002107",
+                    "tertiary": "#006b27",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#9a83ff",
+                    "error": "#ba1a1a",
+                    "on-background": "#1c1b1b",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#4a2ea9",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "on-primary-container": "#fefcff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#005bc1",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "inverse-primary": "#adc6ff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-bright": "#fcf9f8",
+                    "secondary-fixed-dim": "#cbbeff",
+                    "surface": "#fcf9f8",
+                    "accent-purple": "#6E56CF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "3xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "xl": "80px",
+                    "2xl": "120px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter", "sans-serif"],
+                    "display-lg": ["Inter", "sans-serif"],
+                    "body-md": ["Inter", "sans-serif"],
+                    "headline-xl": ["Inter", "sans-serif"],
+                    "label-sm": ["Inter", "sans-serif"],
+                    "body-lg": ["Inter", "sans-serif"],
+                    "display-lg-mobile": ["Inter", "sans-serif"],
+                    "label-md": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            },
+            boxShadow: {
+                'card': '0px 4px 20px rgba(0, 0, 0, 0.03)',
+                'popover': '0px 8px 32px rgba(0, 0, 0, 0.08)',
+                'floating': '0px 12px 48px rgba(0, 88, 188, 0.15)',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #F2F2F2;
+        }
+        .ai-gradient {
+            background: linear-gradient(135deg, rgba(110, 86, 207, 0.05) 0%, rgba(110, 86, 207, 0) 100%);
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #0058bc, #6E56CF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased selection:bg-primary/20 selection:text-primary">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md docked full-width top-0 sticky z-50 border-b border-outline-variant/30 shadow-sm transition-colors duration-300">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim tracking-tight">LocalEdge AI</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#features">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#pricing">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#about">About</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Log In</button>
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-full hover:bg-primary/90 transition-all shadow-sm hover:shadow-md Active: opacity-80 transition-opacity">Get Started</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-2xl pb-xl px-margin-mobile md:px-gutter max-w-container-max mx-auto overflow-hidden">
+<!-- Background Elements -->
+<div class="absolute top-0 right-0 -z-10 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[100px] translate-x-1/3 -translate-y-1/4"></div>
+<div class="absolute bottom-0 left-0 -z-10 w-[600px] h-[600px] bg-accent-purple/5 rounded-full blur-[80px] -translate-x-1/4 translate-y-1/4"></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+<!-- Hero Text -->
+<div class="lg:col-span-6 flex flex-col gap-6">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/30 w-fit">
+<span class="material-symbols-outlined text-accent-purple text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Introducing AI Verdict Engine 2.0</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface leading-tight">
+                        Know Before <br/> You <span class="text-gradient">Open.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                        Validate demand, analyze competitors, optimize pricing, and launch your business with confidence. The enterprise-grade intelligence platform for local entrepreneurs.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-3.5 rounded-full hover:bg-primary/90 transition-all shadow-floating flex items-center justify-center gap-2 group">
+                            Analyze My Business Idea
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="bg-surface-container text-on-surface font-label-md text-label-md px-8 py-3.5 rounded-full hover:bg-surface-container-high transition-all flex items-center justify-center gap-2 border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                            View Sample Report
+                        </button>
+</div>
+<!-- Social Proof -->
+<div class="mt-8 pt-8 border-t border-outline-variant/20 flex items-center gap-6">
+<div class="flex -space-x-3">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A close-up portrait of a young professional woman with a confident expression, set against a soft, light-colored background. The lighting is natural and flattering, emphasizing a modern, clean aesthetic typical of high-end business platforms. The overall mood is approachable yet authoritative, utilizing a subtle palette of warm skin tones and neutral surroundings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkZe55L-BeBof5p77pTPVRfdEDNJA809rUhdpRvQHICzkWq7btIB3CFbJZqmIvbpZZAwMbOXtl3EepnsPLFpggB51L_5cNPp6S8WvCLyeWL84FeyXpvnjR4wkiNmB1UVkX0d7yOkPBvOkjZceVR9lhwrC-yPliaw5e0MT0rXBpnWSHXStVa42yylmvvU3jjXhn9phm8kj1Ar-xHKvjAoRAplqWlMrAiZHNbWtXX_GZqw0EIdSyyswwrGyWYv2j3WthKKu1pCFkyusM"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A portrait of a male executive in his 30s, looking directly at the camera with a slight smile. The background is slightly blurred, suggesting a modern office environment with natural light. The lighting is bright and clear, reflecting a premium, high-stakes business intelligence vibe. The color scheme is muted, with cool tones dominating the scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtIeWeKEO7k55mEAT4ANRojTgiRWZSkGQA0pJiKUc0pdTIGh5Wu3GSk8m26Qku8aEzR1pG9MlY04QtI7jOaBPgbsqY5_p3APjgYNiesmA0I1KNjBvHPVcRGJEwDOVJmQ72lQDtw2-trDi_R7iMuvGbqKEOfnMayRz--TarSLl4AWc1xvOq8pdFKOffczreNGDgUEtdje4-loPXg0XXsafxKDBUrFHgxHHjNogvLxptn93RwGZsYNHAtPUXWduz_bPDxUN7fNakoKoy"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface object-cover" data-alt="A professional headshot of a smiling woman with dark hair, set against a clean, bright background. The lighting is studio-quality, creating soft shadows and highlights that enhance the subject's features. The aesthetic is crisp and modern, fitting for a corporate or enterprise software context. The colors are natural, with a focus on clarity and professionalism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHi_OCCcdJ5_O32fyb7mON5zqyCXELRP63ZNz5U6CWXnesWv_FJtZUsZg51IVLKT_HiSO_97LeJEyFbS0Dk5pv9yFXo623QgdOTkOz-1XU2pCpBZtFvAYk9KG60arzRSlmiH34-vKsYvx3GpbBxDursZRlSbw32nH9ANZ4twkxz4lvjlf-y9iThaV-S87QBL3K_pEQR8cUYfRCRSQMgIN2e0hzpVvQXrU7U4C5d-6K-jJ2yy92TiV29L3bzf6R8mlsVT_9BGANGZoH"/>
+<div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center z-10">
+<span class="font-label-sm text-label-sm text-on-surface-variant">+2k</span>
+</div>
+</div>
+<div class="font-body-md text-body-md text-on-surface-variant">
+                            Trusted by <span class="font-semibold text-on-surface">2,000+</span> founders
+                        </div>
+</div>
+</div>
+<!-- Hero Visualization -->
+<div class="lg:col-span-6 relative mt-12 lg:mt-0">
+<div class="relative w-full aspect-square md:aspect-[4/3] rounded-2xl glass-panel shadow-popover overflow-hidden border border-[#F2F2F2] p-6 bg-surface/50">
+<!-- Decorative UI elements -->
+<div class="absolute top-4 left-4 right-4 flex justify-between items-center opacity-50">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+</div>
+</div>
+<!-- Dashboard Mockup Content -->
+<div class="mt-8 flex flex-col gap-4 h-full">
+<!-- Top Row -->
+<div class="grid grid-cols-2 gap-4">
+<!-- Market Score -->
+<div class="bg-surface rounded-xl p-4 border border-[#F2F2F2] shadow-card flex flex-col gap-2 relative overflow-hidden">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Opportunity Score</div>
+<div class="flex items-end gap-2">
+<span class="font-display-lg text-display-lg text-primary leading-none">92</span>
+<span class="font-body-md text-body-md text-tertiary-container mb-1 flex items-center"><span class="material-symbols-outlined text-sm">arrow_upward</span> 4%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-2">
+<div class="bg-primary w-[92%] h-full rounded-full"></div>
+</div>
+</div>
+<!-- AI Verdict -->
+<div class="bg-surface rounded-xl p-4 border border-[#F2F2F2] shadow-card ai-gradient flex flex-col gap-2 relative">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-accent-purple text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-accent-purple uppercase tracking-wider">AI Verdict</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface leading-tight mt-1">"High Demand, Low Saturation."</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-auto">Green light for launch in Q3.</div>
+</div>
+</div>
+<!-- Competitor Map Placeholder -->
+<div class="flex-1 bg-surface rounded-xl border border-[#F2F2F2] shadow-card relative overflow-hidden group">
+<img alt="Map" class="w-full h-full object-cover opacity-60 mix-blend-luminosity group-hover:opacity-80 transition-opacity duration-500" data-alt="A stylized, high-contrast overhead map view of a modern city, like San Francisco, rendered in a light, minimalist aesthetic. The map features pale gray streets against a clean white background, with subtle blue and purple data point overlays scattered across key intersections. The lighting suggests a bright, daytime setting, emphasizing clarity and analytical precision. The overall mood is intelligent and data-driven, fitting for a premium business intelligence dashboard." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7SJVP4bnBSI9wk8cScoA7xY3RvpYMLaEjpe3VuryuRJpwgF2UxAp0VmBw_BjDzKtWNh-9yntLzKM3L4cJxPz0mfonGrxfWmgAhc-x-BKBLNbt_blfji4CQ3N4aOnZBSHB0_qjBq_pOg-cE04BpNV1-chZYbuqFzd8MM-qAzlSzGGHQ0rJct6EZ3YDkuVucM_CjaPuga9Sx34TFYwMJZ5Ud0RMrxrJzgGp8eAdSia4HOy5HI1pjrkizavMQiayESQkh4C_GK6FVpr9"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+<!-- Fake Data Points -->
+<div class="absolute top-1/4 left-1/3 w-4 h-4 bg-primary rounded-full border-2 border-surface shadow-sm animate-pulse"></div>
+<div class="absolute top-1/2 left-2/3 w-3 h-3 bg-error rounded-full border-2 border-surface shadow-sm"></div>
+<div class="absolute bottom-1/3 left-1/4 w-3 h-3 bg-tertiary rounded-full border-2 border-surface shadow-sm"></div>
+<div class="absolute bottom-4 left-4 right-4 bg-surface/90 backdrop-blur-sm rounded-lg p-3 border border-[#F2F2F2] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Competitor Density</span>
+</div>
+<span class="px-2 py-1 bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm rounded-md">Favorable</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-xl px-margin-mobile md:px-gutter max-w-container-max mx-auto" id="features">
+<div class="text-center mb-lg">
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-4">Comprehensive Intelligence Suite</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Everything you need to validate your concept, outsmart competitors, and launch flawlessly.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Feature 1: Large -->
+<div class="md:col-span-2 bg-surface rounded-2xl p-8 border border-[#F2F2F2] shadow-card flex flex-col justify-between group hover:shadow-popover transition-shadow duration-300">
+<div>
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined text-2xl">radar</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Market Validation &amp; Gap Analysis</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Instantly identify underserved neighborhoods and demographic gaps. Our AI processes millions of local data points to find your exact target audience.</p>
+</div>
+<!-- Abstract visual -->
+<div class="mt-8 h-32 w-full bg-surface-container-lowest rounded-xl border border-outline-variant/20 relative overflow-hidden flex items-end px-4 gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm h-1/4 group-hover:h-2/4 transition-all duration-500 ease-out"></div>
+<div class="w-full bg-primary/40 rounded-t-sm h-2/4 group-hover:h-3/4 transition-all duration-500 delay-75 ease-out"></div>
+<div class="w-full bg-primary/60 rounded-t-sm h-1/3 group-hover:h-full transition-all duration-500 delay-150 ease-out"></div>
+<div class="w-full bg-primary rounded-t-sm h-3/4 group-hover:h-[90%] transition-all duration-500 delay-200 ease-out"></div>
+<div class="w-full bg-primary/30 rounded-t-sm h-2/5 group-hover:h-1/2 transition-all duration-500 delay-300 ease-out"></div>
+</div>
+</div>
+<!-- Feature 2: Small -->
+<div class="bg-surface rounded-2xl p-8 border border-[#F2F2F2] shadow-card flex flex-col hover:shadow-popover transition-shadow duration-300">
+<div class="w-12 h-12 bg-accent-purple/10 rounded-xl flex items-center justify-center mb-6 text-accent-purple">
+<span class="material-symbols-outlined text-2xl">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">AI Verdict Engine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Get a definitive "Go/No-Go" recommendation based on predictive modeling.</p>
+<div class="px-4 py-3 bg-accent-purple/5 border border-accent-purple/20 rounded-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-purple">check_circle</span>
+<span class="font-label-md text-label-md text-on-surface">89% Success Prediction</span>
+</div>
+</div>
+<!-- Feature 3: Small -->
+<div class="bg-surface rounded-2xl p-8 border border-[#F2F2F2] shadow-card flex flex-col hover:shadow-popover transition-shadow duration-300">
+<div class="w-12 h-12 bg-tertiary-container/10 rounded-xl flex items-center justify-center mb-6 text-tertiary">
+<span class="material-symbols-outlined text-2xl">payments</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Pricing Intelligence</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 flex-1">Optimize your margins before day one. Analyze local competitor pricing strategies.</p>
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md text-on-surface line-through text-outline-variant">$45.00</span>
+<span class="material-symbols-outlined text-outline-variant text-sm">arrow_forward</span>
+<span class="font-headline-md text-headline-md text-tertiary">$52.50</span>
+</div>
+</div>
+<!-- Feature 4: Large -->
+<div class="md:col-span-2 bg-surface rounded-2xl p-8 border border-[#F2F2F2] shadow-card flex flex-col md:flex-row gap-8 items-center justify-between hover:shadow-popover transition-shadow duration-300">
+<div class="flex-1">
+<div class="w-12 h-12 bg-secondary/10 rounded-xl flex items-center justify-center mb-6 text-secondary">
+<span class="material-symbols-outlined text-2xl">route</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Launch Roadmaps</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">From LLC setup to grand opening marketing, get a customized, step-by-step checklist generated for your specific industry and location.</p>
+<button class="font-label-md text-label-md text-primary flex items-center gap-1 hover:gap-2 transition-all">
+                            Explore Roadmaps <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Checklist Visual -->
+<div class="w-full md:w-64 bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-4 flex flex-col gap-3">
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-md bg-tertiary flex items-center justify-center"><span class="material-symbols-outlined text-on-tertiary text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span></div>
+<div class="h-2 bg-surface-variant rounded-full flex-1"></div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-5 h-5 rounded-md bg-tertiary flex items-center justify-center"><span class="material-symbols-outlined text-on-tertiary text-[12px]" style="font-variation-settings: 'FILL' 1;">check</span></div>
+<div class="h-2 bg-surface-variant rounded-full w-2/3"></div>
+</div>
+<div class="flex items-center gap-3 opacity-50">
+<div class="w-5 h-5 rounded-md border-2 border-outline-variant"></div>
+<div class="h-2 bg-surface-variant rounded-full w-4/5"></div>
+</div>
+<div class="flex items-center gap-3 opacity-50">
+<div class="w-5 h-5 rounded-md border-2 border-outline-variant"></div>
+<div class="h-2 bg-surface-variant rounded-full w-1/2"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-dim full-width border-t border-outline-variant/30 flat no shadows mt-xl">
+<div class="w-full py-lg px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-6 md:gap-0">
+<div class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">LocalEdge AI</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Terms</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Sitemap</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Twitter</a>
+<a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">LinkedIn</a>
+</div>
+<div class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed">
+                © 2024 LocalEdge AI. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

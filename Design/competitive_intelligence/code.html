@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Competitive Intelligence - LocalEdge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#f7fff2",
+                        "secondary-fixed": "#e6deff",
+                        "surface-container": "#f0edec",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d7",
+                        "outline": "#717786",
+                        "on-secondary-container": "#300491",
+                        "surface-variant": "#e5e2e1",
+                        "on-surface-variant": "#414755",
+                        "on-error-container": "#93000a",
+                        "secondary": "#6249c2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "on-secondary-fixed": "#1d0061",
+                        "tertiary-container": "#008733",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-container": "#0070eb",
+                        "on-primary-fixed": "#001a41",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-dim": "#dcd9d9",
+                        "primary": "#0058bc",
+                        "tertiary-fixed": "#72fe88",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#002107",
+                        "tertiary": "#006b27",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#9a83ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#4a2ea9",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#005bc1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#adc6ff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-bright": "#fcf9f8",
+                        "secondary-fixed-dim": "#cbbeff",
+                        "surface": "#fcf9f8",
+                        "accent-purple": "#6E56CF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "xl": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-xl": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; }
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #F2F2F2;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+        }
+        .ai-gradient {
+            background: linear-gradient(135deg, rgba(110,86,207,0.05) 0%, rgba(110,86,207,0.15) 100%);
+            border: 1px solid rgba(110,86,207,0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-surface dark:bg-surface-container-low text-primary dark:text-primary-fixed font-label-md text-label-md h-screen w-64 flex-col hidden md:flex border-r border-outline-variant/20 fixed left-0 top-0 z-40 p-sm">
+<div class="mb-lg px-sm pt-sm">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface">LocalEdge Intelligence</h1>
+<p class="text-on-surface-variant font-label-sm text-label-sm mt-xs">Enterprise Tier</p>
+</div>
+<button class="bg-primary text-on-primary w-full py-sm rounded-lg font-label-md text-label-md font-bold mb-md hover:bg-surface-tint transition-colors">
+            New Project
+        </button>
+<div class="flex-1 space-y-xs">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm text-outline">dashboard</span>
+                Dashboard
+            </a>
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm">analytics</span>
+                Market Analysis
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm text-outline">location_on</span>
+                Site Selection
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm text-outline">payments</span>
+                Financials
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm text-outline">auto_awesome</span>
+                AI Insights
+            </a>
+</div>
+<div class="mt-auto space-y-xs pt-md border-t border-outline-variant/20">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm text-outline">settings</span>
+                Settings
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center px-sm py-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-sm text-outline">help</span>
+                Support
+            </a>
+<div class="flex items-center px-sm py-sm mt-sm">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant/30" data-alt="A professional headshot of a female executive in her mid-30s. She is smiling confidently, wearing a tailored navy blazer over a crisp white shirt. The background is a slightly blurred modern corporate office setting with glass walls and natural light. The lighting is soft and flattering, creating a polished, professional aesthetic suitable for an enterprise software dashboard avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCagt01rgqHvf4M1NVofn8jTjT4llYReigU-_WjhA4pX89h1KOJy3MC0Y-O4GgEdKEVIUdog42Ufz5qdH4CRWo7cyHPqJ7eQTXUA0TFfd9379G0VSDAiMQ87CkaJiIEl2S-gYEab-xTtVXbdyw8ln34JqFyQDfdgwi4qkeNuvE5r1hAACaQqss5my2FpolMTWIUf8AY8X8tZ-X08xDmXhVFWF96EcVtiE4aj22t_rArbeutgQXw85kfVouuqiCAOcqg88LgdIrj2vIf"/>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-64 h-full overflow-y-auto overflow-x-hidden bg-background">
+<!-- Header / Top Bar (Mobile primarily, but provides context) -->
+<header class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md text-primary dark:text-primary-fixed font-body-md text-body-md docked full-width top-0 sticky z-50 border-b border-outline-variant/30 shadow-sm flex justify-between items-center w-full px-gutter max-w-container-max mx-auto h-16 md:hidden">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">LocalEdge AI</div>
+<button class="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="p-margin-mobile md:p-gutter max-w-container-max mx-auto space-y-md md:space-y-lg pb-xl">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-sm">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Competitive Intelligence</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Analyzing market position against key regional competitors.</p>
+</div>
+<div class="flex gap-sm">
+<button class="glass-card px-md py-sm rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container transition-colors flex items-center">
+<span class="material-symbols-outlined text-outline mr-xs text-[18px]">download</span> Export
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Competitor Table (Spans 8 cols) -->
+<div class="glass-card rounded-xl p-md md:col-span-8 flex flex-col h-full">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Market Leaders</h3>
+<button class="text-primary font-label-sm text-label-sm hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30 font-label-sm text-label-sm text-outline">
+<th class="pb-sm font-medium">Business</th>
+<th class="pb-sm font-medium">Rating</th>
+<th class="pb-sm font-medium">Reviews</th>
+<th class="pb-sm font-medium">Price Tier</th>
+<th class="pb-sm font-medium">Key Strength</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-medium">Brewed Awakening</td>
+<td class="py-sm flex items-center"><span class="material-symbols-outlined text-[#F59E0B] text-[16px] mr-xs" style="font-variation-settings: 'FILL' 1;">star</span> 4.8</td>
+<td class="py-sm text-on-surface-variant">1,240</td>
+<td class="py-sm">$$$</td>
+<td class="py-sm"><span class="bg-tertiary-container/10 text-tertiary font-label-sm text-label-sm px-sm py-xs rounded-full">Atmosphere</span></td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-medium">The Grind House</td>
+<td class="py-sm flex items-center"><span class="material-symbols-outlined text-[#F59E0B] text-[16px] mr-xs" style="font-variation-settings: 'FILL' 1;">star</span> 4.5</td>
+<td class="py-sm text-on-surface-variant">890</td>
+<td class="py-sm">$$</td>
+<td class="py-sm"><span class="bg-primary-container/10 text-primary font-label-sm text-label-sm px-sm py-xs rounded-full">Speed</span></td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-medium">Daily Roast</td>
+<td class="py-sm flex items-center"><span class="material-symbols-outlined text-[#F59E0B] text-[16px] mr-xs" style="font-variation-settings: 'FILL' 1;">star</span> 4.2</td>
+<td class="py-sm text-on-surface-variant">450</td>
+<td class="py-sm">$</td>
+<td class="py-sm"><span class="bg-secondary-container/10 text-secondary font-label-sm text-label-sm px-sm py-xs rounded-full">Price</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Competitive Advantage / AI Insights (Spans 4 cols) -->
+<div class="ai-gradient rounded-xl p-md md:col-span-4 flex flex-col justify-between">
+<div>
+<div class="flex items-center mb-sm text-accent-purple">
+<span class="material-symbols-outlined mr-xs">auto_awesome</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">AI Recommendation</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Opportunity Detected</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                            There is a significant gap in the market for premium, sit-down coffee experiences in the North District. Competitors are heavily focused on high-volume takeaway.
+                        </p>
+</div>
+<div class="bg-white/60 rounded-lg p-sm border border-white/40">
+<p class="font-label-md text-label-md text-on-surface mb-xs">Recommended Action:</p>
+<ul class="font-body-md text-body-md text-on-surface-variant list-disc pl-md space-y-xs">
+<li>Focus marketing on "workspace" amenities.</li>
+<li>Introduce higher-tier specialty roasts.</li>
+</ul>
+</div>
+</div>
+<!-- SWOT Analysis Grid (Spans 12 cols) -->
+<div class="md:col-span-12">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Market SWOT Analysis</h3>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-sm">
+<!-- Strengths -->
+<div class="glass-card rounded-lg p-sm border-t-4 border-t-tertiary-container">
+<div class="flex items-center mb-sm text-tertiary-container">
+<span class="material-symbols-outlined mr-xs">trending_up</span>
+<h4 class="font-label-md text-label-md font-bold">Strengths</h4>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant space-y-xs">
+<li>• High foot traffic location.</li>
+<li>• Strong initial brand identity.</li>
+</ul>
+</div>
+<!-- Weaknesses -->
+<div class="glass-card rounded-lg p-sm border-t-4 border-t-error">
+<div class="flex items-center mb-sm text-error">
+<span class="material-symbols-outlined mr-xs">trending_down</span>
+<h4 class="font-label-md text-label-md font-bold">Weaknesses</h4>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant space-y-xs">
+<li>• Limited seating capacity.</li>
+<li>• Unproven weekend demand.</li>
+</ul>
+</div>
+<!-- Opportunities -->
+<div class="glass-card rounded-lg p-sm border-t-4 border-t-primary">
+<div class="flex items-center mb-sm text-primary">
+<span class="material-symbols-outlined mr-xs">lightbulb</span>
+<h4 class="font-label-md text-label-md font-bold">Opportunities</h4>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant space-y-xs">
+<li>• B2B catering for local offices.</li>
+<li>• Loyalty program adoption.</li>
+</ul>
+</div>
+<!-- Threats -->
+<div class="glass-card rounded-lg p-sm border-t-4 border-t-[#F59E0B]">
+<div class="flex items-center mb-sm text-[#F59E0B]">
+<span class="material-symbols-outlined mr-xs">warning</span>
+<h4 class="font-label-md text-label-md font-bold">Threats</h4>
+</div>
+<ul class="font-body-md text-body-md text-on-surface-variant space-y-xs">
+<li>• New franchise opening nearby.</li>
+<li>• Rising supply chain costs.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

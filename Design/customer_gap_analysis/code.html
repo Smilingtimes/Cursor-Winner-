@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Gap Analysis - LocalEdge AI</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Provided) -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#f7fff2",
+                        "secondary-fixed": "#e6deff",
+                        "surface-container": "#f0edec",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d7",
+                        "outline": "#717786",
+                        "on-secondary-container": "#300491",
+                        "surface-variant": "#e5e2e1",
+                        "on-surface-variant": "#414755",
+                        "on-error-container": "#93000a",
+                        "secondary": "#6249c2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "on-secondary-fixed": "#1d0061",
+                        "tertiary-container": "#008733",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-container": "#0070eb",
+                        "on-primary-fixed": "#001a41",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-dim": "#dcd9d9",
+                        "primary": "#0058bc",
+                        "tertiary-fixed": "#72fe88",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#002107",
+                        "tertiary": "#006b27",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#9a83ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#4a2ea9",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#005bc1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#adc6ff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-bright": "#fcf9f8",
+                        "secondary-fixed-dim": "#cbbeff",
+                        "surface": "#fcf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "xl": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles */
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Premium Shadows & Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        
+        .card-shadow {
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .ai-gradient-bg {
+            background: linear-gradient(135deg, rgba(110, 86, 207, 0.08) 0%, rgba(255,255,255,0) 100%);
+        }
+
+        /* Hide scrollbar for clean look in lists */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="flex bg-background min-h-screen">
+<!-- Shared Component: SideNavBar -->
+<nav class="bg-surface border-r border-outline-variant/20 h-screen w-64 flex-col hidden md:flex fixed left-0 top-0 z-40 p-sm justify-between">
+<!-- Header -->
+<div>
+<div class="px-sm py-md mb-md">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold">L</div>
+<h1 class="font-headline-md text-headline-md font-black text-on-surface truncate">LocalEdge Intelligence</h1>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant ml-[44px]">Enterprise Tier</p>
+</div>
+<!-- Primary Nav -->
+<ul class="space-y-xs">
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150 ease-in-out rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<!-- ACTIVE STATE -->
+<a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold hover:bg-surface-container-highest transition-all duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+                        Market Analysis
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150 ease-in-out rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">location_on</span>
+                        Site Selection
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150 ease-in-out rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">payments</span>
+                        Financials
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150 ease-in-out rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+                        AI Insights
+                    </a>
+</li>
+</ul>
+</div>
+<!-- Footer / CTA -->
+<div class="mt-auto">
+<button class="w-full bg-primary text-on-primary rounded-lg py-sm font-label-md text-label-md font-bold mb-md hover:opacity-90 transition-opacity">
+                New Project
+            </button>
+<ul class="border-t border-outline-variant/20 pt-sm space-y-xs">
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150 ease-in-out rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-all duration-150 ease-in-out rounded-lg font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                        Support
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 w-full bg-background min-h-screen pb-lg">
+<!-- Mobile Header (Visible only on small screens) -->
+<header class="md:hidden glass-panel sticky top-0 z-30 px-margin-mobile py-sm border-b border-surface-variant flex items-center justify-between">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">LocalEdge</h1>
+<button class="text-on-surface-variant p-xs">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- Page Content Container -->
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-lg">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-lg gap-md">
+<div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-md text-label-md mb-xs">
+<span>Market Analysis</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-semibold">Austin Metro Area</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl font-bold text-on-surface tracking-tight">Customer Gap Analysis</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-2xl">Identifying unmet needs and sentiment trends across 14,000+ local retail reviews to pinpoint expansion opportunities.</p>
+</div>
+<div class="flex items-center gap-sm">
+<button class="bg-surface-container-lowest border border-surface-variant text-on-surface px-md py-sm rounded-lg font-label-md text-label-md flex items-center gap-xs hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                        Last 90 Days
+                    </button>
+<button class="bg-primary text-on-primary px-md py-sm rounded-lg font-label-md text-label-md font-medium hover:opacity-90 transition-opacity flex items-center gap-xs shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-gutter">
+<!-- Hero Area: Unowned Market Space (Col Span 8) -->
+<div class="lg:col-span-8 md:col-span-8 col-span-1 bg-surface-container-lowest border border-surface-variant rounded-xl p-md card-shadow flex flex-col h-[400px]">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Unowned Market Space</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Visualizing high-demand categories lacking premium offerings.</p>
+</div>
+<button class="text-outline hover:text-on-surface transition-colors p-xs rounded-md hover:bg-surface-container-low">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Abstract Visualization Area (Simulated with CSS patterns) -->
+<div class="flex-1 rounded-lg border border-surface-variant/50 bg-surface-container-low relative overflow-hidden flex items-center justify-center p-md">
+<!-- Simulated Bubble Chart / Gap Map -->
+<div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#1c1b1b 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative w-full h-full">
+<!-- Axis -->
+<div class="absolute bottom-8 left-8 right-8 h-px bg-outline-variant/40"></div>
+<div class="absolute bottom-8 left-8 top-8 w-px bg-outline-variant/40"></div>
+<span class="absolute bottom-1 right-8 font-label-sm text-label-sm text-outline">High Demand →</span>
+<span class="absolute top-1 left-2 font-label-sm text-label-sm text-outline rotate-90 origin-left">← Low Supply</span>
+<!-- Data Points (Clusters) -->
+<div class="absolute bottom-[20%] left-[30%] w-24 h-24 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-105 cursor-pointer">
+<span class="font-label-sm text-label-sm text-primary font-semibold text-center">Boutique<br/>Fitness</span>
+</div>
+<div class="absolute top-[15%] right-[20%] w-32 h-32 rounded-full bg-secondary/15 border-2 border-secondary/50 flex items-center justify-center backdrop-blur-sm shadow-[0_0_30px_rgba(98,73,194,0.2)] transition-transform hover:scale-105 cursor-pointer animate-pulse" style="animation-duration: 4s;">
+<div class="text-center">
+<span class="font-label-md text-label-md text-secondary-fixed-dim font-bold drop-shadow-sm">Organic Grocers</span>
+<span class="block font-label-sm text-label-sm text-secondary-fixed-dim mt-xs bg-secondary/20 rounded-full px-2 py-0.5">Primary Gap</span>
+</div>
+</div>
+<div class="absolute bottom-[40%] right-[40%] w-16 h-16 rounded-full bg-tertiary/10 border border-tertiary/30 flex items-center justify-center backdrop-blur-sm transition-transform hover:scale-105 cursor-pointer">
+<span class="font-label-sm text-label-sm text-tertiary font-semibold text-center leading-tight">Pet<br/>Care</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Opportunity Summary (Col Span 4) -->
+<div class="lg:col-span-4 md:col-span-8 col-span-1 border border-secondary/20 rounded-xl p-md card-shadow ai-gradient-bg flex flex-col h-[400px]">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md font-semibold text-secondary">AI Synthesis</h3>
+</div>
+<div class="flex-1 overflow-y-auto no-scrollbar pr-sm">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-md">
+                            Analysis of recent consumer discourse indicates a significant gap in the market for <strong class="text-secondary">premium, health-focused amenities</strong>. While standard fitness centers exist, complaints regarding "crowded spaces" and "lack of specialized classes" have spiked 42% YoY.
+                        </p>
+<div class="space-y-sm">
+<div class="bg-surface-container-lowest/60 border border-surface-variant rounded-lg p-sm backdrop-blur-md">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Top Recommendation</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Develop a mid-sized organic grocer with an integrated boutique wellness center in the North Sector.</p>
+</div>
+<div class="bg-surface-container-lowest/60 border border-surface-variant rounded-lg p-sm backdrop-blur-md">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Confidence Score</span>
+<span class="font-label-md text-label-md text-tertiary font-bold">89%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5 mt-xs">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 89%"></div>
+</div>
+</div>
+</div>
+</div>
+<button class="mt-md w-full bg-secondary/10 text-secondary hover:bg-secondary/20 transition-colors py-sm rounded-lg font-label-md text-label-md font-semibold flex items-center justify-center gap-xs">
+                        View Detailed Blueprint
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Metric Cards Row (3 Cards, Col Span 4 each) -->
+<div class="lg:col-span-4 md:col-span-4 col-span-1 bg-surface-container-lowest border border-surface-variant rounded-xl p-md card-shadow">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Customer Complaints</span>
+<div class="p-xs bg-error-container/30 rounded-md">
+<span class="material-symbols-outlined text-error text-[20px]">thumb_down</span>
+</div>
+</div>
+<div class="flex items-baseline gap-sm">
+<h4 class="font-display-lg text-display-lg text-on-surface">2,410</h4>
+<span class="flex items-center text-error font-label-sm text-label-sm bg-error/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 12%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-sm">Primarily "Pricing" &amp; "Service Speed"</p>
+</div>
+<div class="lg:col-span-4 md:col-span-4 col-span-1 bg-surface-container-lowest border border-surface-variant rounded-xl p-md card-shadow">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Stated Desires</span>
+<div class="p-xs bg-tertiary-container/30 rounded-md">
+<span class="material-symbols-outlined text-tertiary text-[20px]">favorite</span>
+</div>
+</div>
+<div class="flex items-baseline gap-sm">
+<h4 class="font-display-lg text-display-lg text-on-surface">8,902</h4>
+<span class="flex items-center text-tertiary font-label-sm text-label-sm bg-tertiary/10 px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 24%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-sm">Primarily "Quality" &amp; "Local Options"</p>
+</div>
+<div class="lg:col-span-4 md:col-span-4 col-span-1 bg-surface-container-lowest border border-surface-variant rounded-xl p-md card-shadow">
+<div class="flex justify-between items-start mb-sm">
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Unmet Needs Index</span>
+<div class="p-xs bg-primary-container/30 rounded-md">
+<span class="material-symbols-outlined text-primary text-[20px]">target</span>
+</div>
+</div>
+<div class="flex items-baseline gap-sm">
+<h4 class="font-display-lg text-display-lg text-on-surface">7.4<span class="text-headline-md text-outline">/10</span></h4>
+<span class="flex items-center text-on-surface-variant font-label-sm text-label-sm bg-surface-variant px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]">horizontal_rule</span> 0%
+                        </span>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-sm">High severity in Retail Sector</p>
+</div>
+<!-- Review Mining & Sentiment (Col Span 6) -->
+<div class="lg:col-span-6 md:col-span-8 col-span-1 bg-surface-container-lowest border border-surface-variant rounded-xl p-md card-shadow">
+<div class="flex justify-between items-center mb-md border-b border-surface-variant pb-sm">
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Review Mining Sentiment</h3>
+<div class="flex gap-sm">
+<span class="flex items-center gap-xs font-label-sm text-label-sm text-outline"><div class="w-3 h-3 rounded-sm bg-tertiary"></div> Positive</span>
+<span class="flex items-center gap-xs font-label-sm text-label-sm text-outline"><div class="w-3 h-3 rounded-sm bg-surface-variant"></div> Neutral</span>
+<span class="flex items-center gap-xs font-label-sm text-label-sm text-outline"><div class="w-3 h-3 rounded-sm bg-error"></div> Negative</span>
+</div>
+</div>
+<div class="space-y-md mt-lg">
+<!-- Bar 1 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-xs">
+<span>Product Quality</span>
+<span>2.1k mentions</span>
+</div>
+<div class="w-full flex h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary w-[65%]"></div>
+<div class="bg-surface-variant w-[20%]"></div>
+<div class="bg-error w-[15%]"></div>
+</div>
+</div>
+<!-- Bar 2 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-xs">
+<span>Customer Service</span>
+<span>1.8k mentions</span>
+</div>
+<div class="w-full flex h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary w-[40%]"></div>
+<div class="bg-surface-variant w-[30%]"></div>
+<div class="bg-error w-[30%]"></div>
+</div>
+</div>
+<!-- Bar 3 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-xs">
+<span>Pricing Value</span>
+<span>3.4k mentions</span>
+</div>
+<div class="w-full flex h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary w-[25%]"></div>
+<div class="bg-surface-variant w-[25%]"></div>
+<div class="bg-error w-[50%]"></div>
+</div>
+</div>
+<!-- Bar 4 -->
+<div>
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant mb-xs">
+<span>Store Atmosphere</span>
+<span>900 mentions</span>
+</div>
+<div class="w-full flex h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary w-[80%]"></div>
+<div class="bg-surface-variant w-[15%]"></div>
+<div class="bg-error w-[5%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Frustrations / Opportunities (Col Span 6) -->
+<div class="lg:col-span-6 md:col-span-8 col-span-1 bg-surface-container-lowest border border-surface-variant rounded-xl p-0 card-shadow overflow-hidden flex flex-col">
+<div class="grid grid-cols-2 border-b border-surface-variant bg-surface/50">
+<button class="py-sm font-label-md text-label-md font-semibold text-primary border-b-2 border-primary">Top Opportunities</button>
+<button class="py-sm font-label-md text-label-md font-medium text-on-surface-variant hover:text-on-surface transition-colors">Key Frustrations</button>
+</div>
+<div class="p-md flex-1 overflow-y-auto no-scrollbar">
+<ul class="divide-y divide-surface-variant">
+<li class="py-sm flex items-start gap-md group cursor-pointer">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-secondary font-bold">1</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary transition-colors">Premium Health Food Availability</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs line-clamp-2">High density of high-income households with zero organic grocers within a 5-mile radius.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</li>
+<li class="py-sm flex items-start gap-md group cursor-pointer">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-secondary font-bold">2</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary transition-colors">Extended Hours Fitness</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs line-clamp-2">Frequent complaints about limited gym hours aligning poorly with local tech sector work schedules.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</li>
+<li class="py-sm flex items-start gap-md group cursor-pointer">
+<div class="mt-1 w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
+<span class="font-label-sm text-label-sm text-secondary font-bold">3</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface group-hover:text-primary transition-colors">Specialty Pet Care Services</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs line-clamp-2">Significant volume of search queries and forum discussions seeking high-end doggy daycare and grooming.</p>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_outward</span>
+</li>
+</ul>
+</div>
+</div>
+</div> <!-- End Grid -->
+</div> <!-- End Container -->
+</main>
+</body></html>

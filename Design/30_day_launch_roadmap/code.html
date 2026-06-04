@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>30-Day Launch Roadmap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-container": "#f7fff2", "secondary-fixed": "#e6deff", "surface-container": "#f0edec", "on-secondary": "#ffffff", "outline-variant": "#c1c6d7", "outline": "#717786", "on-secondary-container": "#300491", "surface-variant": "#e5e2e1", "on-surface-variant": "#414755", "on-error-container": "#93000a", "secondary": "#6249c2", "on-error": "#ffffff", "on-tertiary-fixed-variant": "#00531c", "on-secondary-fixed": "#1d0061", "tertiary-container": "#008733", "surface-container-high": "#ebe7e7", "primary-container": "#0070eb", "on-primary-fixed": "#001a41", "primary-fixed": "#d8e2ff", "background": "#fcf9f8", "on-surface": "#1c1b1b", "inverse-surface": "#313030", "surface-dim": "#dcd9d9", "primary": "#0058bc", "tertiary-fixed": "#72fe88", "primary-fixed-dim": "#adc6ff", "on-tertiary-fixed": "#002107", "tertiary": "#006b27", "on-primary-fixed-variant": "#004493", "on-tertiary": "#ffffff", "error-container": "#ffdad6", "secondary-container": "#9a83ff", "error": "#ba1a1a", "on-background": "#1c1b1b", "surface-container-highest": "#e5e2e1", "on-secondary-fixed-variant": "#4a2ea9", "tertiary-fixed-dim": "#53e16f", "on-primary-container": "#fefcff", "surface-container-lowest": "#ffffff", "surface-tint": "#005bc1", "on-primary": "#ffffff", "surface-container-low": "#f6f3f2", "inverse-primary": "#adc6ff", "inverse-on-surface": "#f3f0ef", "surface-bright": "#fcf9f8", "secondary-fixed-dim": "#cbbeff", "surface": "#fcf9f8"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+                    },
+                    spacing: {
+                        "lg": "48px", "md": "24px", "xs": "4px", "sm": "12px", "gutter": "24px", "margin-mobile": "16px", "container-max": "1440px", "xl": "80px", "base": "8px"
+                    },
+                    fontFamily: {
+                        "headline-md": ["Inter"], "display-lg": ["Inter"], "body-md": ["Inter"], "headline-xl": ["Inter"], "label-sm": ["Inter"], "body-lg": ["Inter"], "display-lg-mobile": ["Inter"], "label-md": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }],
+                        "headline-xl": ["32px", { lineHeight: "40px", letterSpacing: "-0.015em", fontWeight: "700" }],
+                        "label-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "28px", letterSpacing: "0em", fontWeight: "400" }],
+                        "display-lg-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(242, 242, 242, 0.8);
+        }
+        .mesh-bg {
+            background-color: #fcf9f8;
+            background-image: radial-gradient(at 80% 0%, hsla(220,100%,95%,0.5) 0px, transparent 50%),
+                              radial-gradient(at 0% 50%, hsla(260,100%,95%,0.5) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background mesh-bg min-h-screen font-body-md antialiased overflow-x-hidden">
+<!-- Shell Layout Wrapper -->
+<div class="flex w-full min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface dark:bg-surface-container-low h-screen w-64 flex-col hidden md:flex border-r border-outline-variant/20 fixed left-0 top-0 z-40 p-sm shrink-0">
+<!-- Header -->
+<div class="px-md py-md mb-md">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface tracking-tight">LocalEdge Intelligence</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Enterprise Tier</p>
+</div>
+<!-- CTA -->
+<div class="px-sm mb-lg">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg shadow-sm hover:opacity-90 transition-opacity flex justify-center items-center gap-xs">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    New Project
+                </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 space-y-xs px-sm">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-sm px-sm py-sm bg-primary-container text-on-primary-container rounded-lg font-bold scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<!-- Market Analysis (Inactive) -->
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Market Analysis</span>
+</a>
+<!-- Site Selection (Inactive) -->
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md">Site Selection</span>
+</a>
+<!-- Financials (Inactive) -->
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+<!-- AI Insights (Inactive) -->
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+</div>
+<!-- Footer Links -->
+<div class="px-sm pb-md space-y-xs border-t border-outline-variant/20 pt-md mt-auto">
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-gutter max-w-container-max mx-auto w-full">
+<!-- Mobile Header Proxy (Since TopNav is suppressed based on intent) -->
+<div class="md:hidden flex justify-between items-center mb-md pb-sm border-b border-outline-variant/30">
+<span class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Intelligence</span>
+<button class="p-xs text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<!-- Page Header -->
+<header class="mb-lg pt-sm md:pt-md flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm rounded-full tracking-wider uppercase">Project Alpha</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 12 Days Remaining
+                        </span>
+</div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight">30-Day Launch Roadmap</h2>
+</div>
+<!-- Global Progress Widget (Glassmorphism) -->
+<div class="glass-panel p-md rounded-xl w-full md:w-72 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col gap-sm">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Overall Progress</span>
+<span class="font-headline-md text-headline-md text-primary">45%</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 45%;"></div>
+</div>
+</div>
+</header>
+<!-- Timeline Container -->
+<div class="relative pl-6 md:pl-12 border-l-2 border-surface-variant/60 ml-3 md:ml-6 space-y-lg pb-xl">
+<!-- Week 1: Validation (Completed) -->
+<div class="relative group">
+<!-- Node Indicator -->
+<div class="absolute -left-[35px] md:-left-[59px] top-1 w-6 h-6 rounded-full bg-tertiary ring-[6px] ring-background flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[14px] text-on-tertiary" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                            Week 1: Validation
+                            <span class="px-sm py-xs bg-tertiary/10 text-tertiary font-label-sm text-label-sm rounded-full">Completed</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-2xl">Initial market scoping, competitor analysis, and establishing core KPIs.</p>
+</div>
+<!-- Tasks Grid (Bento style) -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-sm">
+<!-- Task Item -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-sm flex items-start gap-md hover:shadow-sm transition-shadow">
+<span class="material-symbols-outlined text-tertiary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface line-through opacity-70">Define Target Demographics</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Data Team</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Day 2</span>
+</div>
+</div>
+</div>
+<!-- Task Item -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-sm flex items-start gap-md hover:shadow-sm transition-shadow">
+<span class="material-symbols-outlined text-tertiary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface line-through opacity-70">Competitor SWOT Analysis</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Strategy</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Day 4</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Week 2: Setup (In Progress) -->
+<div class="relative group">
+<!-- Node Indicator -->
+<div class="absolute -left-[35px] md:-left-[59px] top-1 w-6 h-6 rounded-full bg-background border-4 border-primary ring-[6px] ring-background shadow-sm"></div>
+<div class="mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                            Week 2: Setup
+                            <span class="px-sm py-xs bg-primary-container text-on-primary-container font-label-sm text-label-sm rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span> In Progress
+                            </span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-2xl">Infrastructure provisioning, tool integration, and team onboarding.</p>
+</div>
+<!-- Tasks Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-sm">
+<!-- Task Item (Active) -->
+<div class="bg-surface-container-lowest border border-primary/40 rounded-lg p-sm flex items-start gap-md shadow-[0_4px_20px_rgba(0,88,188,0.08)] relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<span class="material-symbols-outlined text-outline mt-0.5">radio_button_unchecked</span>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface font-semibold">Provision Cloud Environments</h4>
+<div class="flex items-center gap-sm mt-xs">
+<span class="font-label-sm text-label-sm px-2 py-0.5 bg-surface-container rounded text-on-surface-variant">Engineering</span>
+<span class="font-label-sm text-label-sm text-error flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">warning</span> Blocked</span>
+</div>
+</div>
+</div>
+<!-- AI Insight Card embedded in timeline -->
+<div class="bg-[#fdfcff] border border-secondary-fixed rounded-lg p-sm flex items-start gap-md relative overflow-hidden shadow-sm">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent pointer-events-none"></div>
+<span class="material-symbols-outlined text-secondary mt-0.5" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div class="flex-1 relative z-10">
+<h4 class="font-label-md text-label-md text-on-surface font-semibold">AI Resource Allocation Suggestion</h4>
+<p class="font-body-md text-label-sm text-on-surface-variant mt-1 leading-snug">Based on current velocity, reallocating 1 DevOps engineer will resolve the cloud provisioning blocker within 4 hours.</p>
+<button class="mt-sm font-label-sm text-label-sm text-secondary hover:text-secondary-container transition-colors">Apply Optimization →</button>
+</div>
+</div>
+<!-- Task Item -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 rounded-lg p-sm flex items-start gap-md hover:shadow-sm transition-shadow">
+<span class="material-symbols-outlined text-tertiary mt-0.5" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface line-through opacity-70">Finalize API Contracts</h4>
+<div class="flex items-center justify-between mt-xs w-full">
+<div class="flex items-center gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Backend</span>
+</div>
+<img alt="Assignee" class="rounded-full w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpOgvmDlsCCC3fP2t6rxjtmGv9MB-1XcQ_Wk_jmM1jBnM7A6TsYqNBrX3z5M6c5bppJBCLjbNdcGHibXj3GGWo28EGsjReVLSFtIX5V5uOpFIQHQbDpnbEmdL4JJloFFwF2lcLI4K0d1301qap-KOaaesPkLWVSBVeX0ugrw_7h-ZVfP28sywvrQh2bs5yfBEEVI7stHkSpOPTgM7aX0DZ4Fypzn9dkQ20Qp10pV5VRWsP5RX7mMBiutkVt0J_Q44yiVxD_39V6zxD"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Week 3: Marketing (Pending) -->
+<div class="relative group opacity-60 hover:opacity-100 transition-opacity duration-300">
+<!-- Node Indicator -->
+<div class="absolute -left-[35px] md:-left-[59px] top-1 w-6 h-6 rounded-full bg-surface-variant border-4 border-background ring-[6px] ring-background"></div>
+<div class="mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                            Week 3: Marketing
+                        </h3>
+</div>
+<!-- Tasks List (Compact) -->
+<div class="space-y-xs max-w-3xl">
+<div class="flex items-center gap-sm p-xs hover:bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex-1">Draft Press Release</span>
+<span class="font-label-sm text-label-sm text-outline hidden md:block">Oct 12</span>
+</div>
+<div class="flex items-center gap-sm p-xs hover:bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex-1">Prepare Social Assets</span>
+<span class="font-label-sm text-label-sm text-outline hidden md:block">Oct 14</span>
+</div>
+<div class="flex items-center gap-sm p-xs hover:bg-surface-container-low rounded">
+<span class="material-symbols-outlined text-outline text-[20px]">radio_button_unchecked</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex-1">Finalize Landing Page Copy</span>
+<span class="font-label-sm text-label-sm text-outline hidden md:block">Oct 15</span>
+</div>
+</div>
+</div>
+<!-- Week 4: Launch (Pending) -->
+<div class="relative group opacity-40">
+<!-- Node Indicator -->
+<div class="absolute -left-[35px] md:-left-[59px] top-1 w-6 h-6 rounded-full bg-surface-variant border-4 border-background ring-[6px] ring-background"></div>
+<div class="mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                            Week 4: Launch
+                            <span class="material-symbols-outlined text-outline text-[20px]">lock</span>
+</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs max-w-2xl">Dependencies from Week 2 must be cleared before unlocking launch protocols.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

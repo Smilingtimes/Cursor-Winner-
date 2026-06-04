@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Executive Command Center - LocalEdge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#f7fff2",
+                    "secondary-fixed": "#e6deff",
+                    "surface-container": "#f0edec",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#c1c6d7",
+                    "outline": "#717786",
+                    "on-secondary-container": "#300491",
+                    "surface-variant": "#e5e2e1",
+                    "on-surface-variant": "#414755",
+                    "on-error-container": "#93000a",
+                    "secondary": "#6249c2",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed-variant": "#00531c",
+                    "on-secondary-fixed": "#1d0061",
+                    "tertiary-container": "#008733",
+                    "surface-container-high": "#ebe7e7",
+                    "primary-container": "#0070eb",
+                    "on-primary-fixed": "#001a41",
+                    "primary-fixed": "#d8e2ff",
+                    "background": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "inverse-surface": "#313030",
+                    "surface-dim": "#dcd9d9",
+                    "primary": "#0058bc",
+                    "tertiary-fixed": "#72fe88",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-tertiary-fixed": "#002107",
+                    "tertiary": "#006b27",
+                    "on-primary-fixed-variant": "#004493",
+                    "on-tertiary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#9a83ff",
+                    "error": "#ba1a1a",
+                    "on-background": "#1c1b1b",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-secondary-fixed-variant": "#4a2ea9",
+                    "tertiary-fixed-dim": "#53e16f",
+                    "on-primary-container": "#fefcff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#005bc1",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "inverse-primary": "#adc6ff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "surface-bright": "#fcf9f8",
+                    "secondary-fixed-dim": "#cbbeff",
+                    "surface": "#fcf9f8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "md": "24px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1440px",
+                    "xl": "80px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #FAFAFA; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #F2F2F2;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+        }
+        .ai-gradient {
+            background: linear-gradient(135deg, rgba(110,86,207,0.05) 0%, rgba(110,86,207,0.01) 100%);
+            border: 1px solid rgba(110,86,207,0.1);
+        }
+        .score-ring {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            transition: stroke-dashoffset 1.5s ease-out;
+        }
+        
+        /* Custom scrollbar for inner areas */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e5e2e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c1c6d7; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-hidden flex h-screen w-full">
+<!-- SideNavBar (Hidden on Mobile, Flex on Desktop) -->
+<nav class="bg-surface dark:bg-surface-container-low border-r border-outline-variant/20 h-screen w-64 flex-col hidden md:flex fixed left-0 top-0 z-40 p-sm flat no shadows">
+<div class="mb-lg px-sm pt-sm">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface">LocalEdge Intelligence</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Enterprise Tier</p>
+</div>
+<button class="bg-primary text-on-primary rounded-lg py-sm px-md font-label-md text-label-md w-full mb-md shadow-sm hover:opacity-90 transition-opacity">
+            New Project
+        </button>
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-sm">
+<!-- Dashboard is Active -->
+<li>
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center p-sm gap-sm scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center p-sm gap-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Market Analysis</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center p-sm gap-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md">Site Selection</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center p-sm gap-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center p-sm gap-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant/20">
+<ul class="space-y-sm">
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center p-sm gap-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center p-sm gap-sm hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</li>
+</ul>
+<div class="mt-md flex items-center gap-sm px-sm pb-sm">
+<div class="w-8 h-8 rounded-full bg-surface-variant overflow-hidden flex-shrink-0">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a business executive in a modern office setting. The lighting is bright and clean, typical of corporate photography, casting soft shadows. The background is a slightly blurred, minimalist workspace featuring glass panels and subtle gray tones. The overall aesthetic is polished, premium, and reliable, suitable for an enterprise software profile picture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJOcfpd2QVFLoIfYPOo1cHyAF83bFDKEqcCaeoWjY2pNlWMasYpfkhgqbEJttvb29ZsBFOLSItuCrbm1sIuyZDUNCBBWbaPvac-K_nMlonKv7pY2E464yfYAQ1BDW1aoWwqC2K7nKCz8YDevFoJP9d67q818YyEzRV_pIB8JM85tWC4Wp0Yud0XkQ01ros-pbCZTa2oDYLWxe8iwBQCDU17KnuJLryP6aSLmSgj5ARjJgw62pH4r0UpJaNC34NmmWrsc5PcLuzkQ6k"/>
+</div>
+<div class="truncate">
+<p class="font-label-sm text-label-sm text-on-surface">Alex Mercer</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant text-[10px]">VP Strategy</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 h-full overflow-y-auto p-margin-mobile md:p-gutter">
+<div class="max-w-container-max mx-auto h-full flex flex-col gap-gutter">
+<!-- Top Header Area (Contextual, not TopAppBar) -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md pb-md border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="px-sm py-xs bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm rounded-full">Project Alpha</span>
+<span class="font-label-sm text-label-sm text-outline flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">update</span> Last updated 2m ago
+                        </span>
+</div>
+<h2 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Executive Command Center</h2>
+</div>
+<div class="flex gap-sm w-full md:w-auto">
+<button class="flex-1 md:flex-none px-md py-sm rounded-lg border border-outline-variant text-on-surface font-label-md text-label-md hover:bg-surface-variant transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">download</span> Export Report
+                    </button>
+<button class="flex-1 md:flex-none px-md py-sm rounded-lg bg-on-surface text-surface font-label-md text-label-md hover:bg-inverse-surface transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">share</span> Share Intel
+                    </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter flex-1">
+<!-- Main Verdict Panel (Span 12 on mobile, 8 on desktop) -->
+<div class="col-span-4 md:col-span-8 glass-panel rounded-xl p-md flex flex-col justify-between relative overflow-hidden">
+<!-- Ambient Glow -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-tertiary-fixed blur-[80px] opacity-20 rounded-full pointer-events-none"></div>
+<div class="flex justify-between items-start mb-lg relative z-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">AI Final Verdict</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Comprehensive analysis across 6 critical dimensions.</p>
+</div>
+<div class="px-md py-sm bg-tertiary-fixed/20 text-tertiary font-label-md text-label-md rounded-full border border-tertiary-fixed/30 flex items-center gap-xs">
+<span class="material-symbols-outlined">check_circle</span> Highly Favorable
+                        </div>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-center gap-lg py-lg relative z-10">
+<!-- Large Confidence Ring -->
+<div class="relative w-48 h-48 flex-shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="45" stroke="#F2F2F2" stroke-width="8"></circle>
+<!-- 89% fill -->
+<circle class="score-ring" cx="50" cy="50" fill="none" r="45" stroke="#008733" stroke-dasharray="283" stroke-dashoffset="31" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-tertiary-container tracking-tighter">GO</span>
+<span class="font-label-md text-label-md text-outline">89% Confidence</span>
+</div>
+</div>
+<!-- Verdict Summary -->
+<div class="text-center md:text-left max-w-md">
+<p class="font-body-lg text-body-lg text-on-surface leading-relaxed">
+                                Market conditions are optimal for immediate launch. Competitor positioning is weak in the target quadrant, and financial projections show an accelerated path to profitability. 
+                            </p>
+<div class="mt-md flex flex-wrap gap-sm justify-center md:justify-start">
+<span class="px-sm py-xs bg-surface-variant rounded text-on-surface font-label-sm text-label-sm">High Demand</span>
+<span class="px-sm py-xs bg-surface-variant rounded text-on-surface font-label-sm text-label-sm">Low Saturation</span>
+<span class="px-sm py-xs bg-surface-variant rounded text-on-surface font-label-sm text-label-sm">Clear ROI</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Summary & Actions (Span 4 on mobile, 4 on desktop) -->
+<div class="col-span-4 md:col-span-4 ai-gradient rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[#6E56CF]">auto_awesome</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">AI Intelligence</h3>
+</div>
+<div class="flex-1">
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                            The algorithm has detected a transient window of opportunity based on recent competitor missteps in pricing strategy. Immediate capital deployment is advised.
+                        </p>
+<h4 class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-sm">Recommended Actions</h4>
+<ul class="space-y-sm">
+<li class="bg-surface p-sm rounded-lg border border-outline-variant/30 flex items-start gap-sm cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px] mt-xs">rocket_launch</span>
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Accelerate Launch Timeline</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Move up by 2 weeks</span>
+</div>
+</li>
+<li class="bg-surface p-sm rounded-lg border border-outline-variant/30 flex items-start gap-sm cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-primary text-[20px] mt-xs">price_change</span>
+<div>
+<span class="block font-label-md text-label-md text-on-surface">Adjust Price Anchor</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant">Increase premium tier by 5%</span>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<!-- Metrics Grid (Span 12 across bottom) -->
+<div class="col-span-4 md:col-span-12 grid grid-cols-2 md:grid-cols-6 gap-md">
+<!-- Metric Card 1 -->
+<div class="glass-panel rounded-lg p-sm md:p-md hover:-translate-y-1 transition-transform duration-300">
+<p class="font-label-sm text-label-sm text-outline mb-xs flex justify-between items-center">
+                            Opportunity <span class="material-symbols-outlined text-[16px] text-tertiary-container">trending_up</span>
+</p>
+<p class="font-headline-xl text-headline-xl text-on-surface mb-xs">92/100</p>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full w-[92%]"></div>
+</div>
+</div>
+<!-- Metric Card 2 -->
+<div class="glass-panel rounded-lg p-sm md:p-md hover:-translate-y-1 transition-transform duration-300">
+<p class="font-label-sm text-label-sm text-outline mb-xs flex justify-between items-center">
+                            Competition <span class="material-symbols-outlined text-[16px] text-primary">shield_locked</span>
+</p>
+<p class="font-headline-xl text-headline-xl text-on-surface mb-xs">85/100</p>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+</div>
+<!-- Metric Card 3 -->
+<div class="glass-panel rounded-lg p-sm md:p-md hover:-translate-y-1 transition-transform duration-300">
+<p class="font-label-sm text-label-sm text-outline mb-xs flex justify-between items-center">
+                            Pricing Power <span class="material-symbols-outlined text-[16px] text-tertiary-container">trending_up</span>
+</p>
+<p class="font-headline-xl text-headline-xl text-on-surface mb-xs">88/100</p>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full w-[88%]"></div>
+</div>
+</div>
+<!-- Metric Card 4 -->
+<div class="glass-panel rounded-lg p-sm md:p-md hover:-translate-y-1 transition-transform duration-300">
+<p class="font-label-sm text-label-sm text-outline mb-xs flex justify-between items-center">
+                            Financials <span class="material-symbols-outlined text-[16px] text-tertiary-container">trending_up</span>
+</p>
+<p class="font-headline-xl text-headline-xl text-on-surface mb-xs">95/100</p>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full w-[95%]"></div>
+</div>
+</div>
+<!-- Metric Card 5 -->
+<div class="glass-panel rounded-lg p-sm md:p-md hover:-translate-y-1 transition-transform duration-300">
+<p class="font-label-sm text-label-sm text-outline mb-xs flex justify-between items-center">
+                            Brand Fit <span class="material-symbols-outlined text-[16px] text-outline">horizontal_rule</span>
+</p>
+<p class="font-headline-xl text-headline-xl text-on-surface mb-xs">78/100</p>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-outline h-full w-[78%]"></div>
+</div>
+</div>
+<!-- Metric Card 6 -->
+<div class="glass-panel rounded-lg p-sm md:p-md hover:-translate-y-1 transition-transform duration-300 border-l-4 border-l-tertiary-container">
+<p class="font-label-sm text-label-sm text-outline mb-xs flex justify-between items-center">
+                            Launch Readiness <span class="material-symbols-outlined text-[16px] text-tertiary-container">bolt</span>
+</p>
+<p class="font-headline-xl text-headline-xl text-on-surface mb-xs">96/100</p>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full w-[96%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Visible only on Mobile) -->
+<nav class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md full-width top-0 sticky z-50 md:hidden w-full px-gutter h-16 flex justify-around items-center border-t border-outline-variant/30 fixed bottom-0">
+<a class="flex flex-col items-center gap-1 text-primary dark:text-primary-fixed font-semibold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-sm text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant dark:text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-[10px]">Analysis</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant dark:text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-sm text-[10px]">Sites</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant dark:text-outline hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="font-label-sm text-[10px]">AI</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction: Animate ring on load
+        document.addEventListener("DOMContentLoaded", () => {
+            setTimeout(() => {
+                const rings = document.querySelectorAll('.score-ring');
+                rings.forEach(ring => {
+                    // Trigger reflow
+                    void ring.offsetWidth;
+                    ring.style.strokeDashoffset = "31"; // 89% of 283 circumference
+                });
+            }, 100);
+        });
+    </script>
+</body></html>

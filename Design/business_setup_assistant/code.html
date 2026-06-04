@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Setup Assistant - LocalEdge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#f7fff2",
+                        "secondary-fixed": "#e6deff",
+                        "surface-container": "#f0edec",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d7",
+                        "outline": "#717786",
+                        "on-secondary-container": "#300491",
+                        "surface-variant": "#e5e2e1",
+                        "on-surface-variant": "#414755",
+                        "on-error-container": "#93000a",
+                        "secondary": "#6249c2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "on-secondary-fixed": "#1d0061",
+                        "tertiary-container": "#008733",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-container": "#0070eb",
+                        "on-primary-fixed": "#001a41",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-dim": "#dcd9d9",
+                        "primary": "#0058bc",
+                        "tertiary-fixed": "#72fe88",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#002107",
+                        "tertiary": "#006b27",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#9a83ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#4a2ea9",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#005bc1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#adc6ff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-bright": "#fcf9f8",
+                        "secondary-fixed-dim": "#cbbeff",
+                        "surface": "#fcf9f8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "xl": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcf9f8;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .checklist-item-hover:hover {
+            background-color: rgba(240, 237, 236, 0.5);
+            transition: background-color 0.2s ease;
+        }
+
+        /* Custom Checkbox Styling */
+        .custom-checkbox {
+            appearance: none;
+            background-color: transparent;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #c1c6d7;
+            border-radius: 4px;
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .custom-checkbox::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em white;
+            background-color: white;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        .custom-checkbox:checked {
+            background-color: #0070eb;
+            border-color: #0070eb;
+        }
+
+        .custom-checkbox:checked::before {
+            transform: scale(1);
+        }
+
+        /* Circular Progress */
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col md:flex-row">
+<!-- TopNavBar (Mobile Only) -->
+<header class="md:hidden flex justify-between items-center w-full px-margin-mobile py-sm bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 shadow-sm">
+<div class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">LocalEdge AI</div>
+<button class="text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<nav class="bg-surface dark:bg-surface-container-low h-screen w-64 flex-col hidden md:flex border-r border-outline-variant/20 fixed left-0 top-0 z-40 p-sm shadow-sm">
+<div class="mb-lg px-2 pt-4">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface">LocalEdge Intelligence</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Enterprise Tier</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-on-primary font-label-md text-label-md py-2 px-4 rounded-lg w-full mb-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Project
+        </button>
+<ul class="flex flex-col gap-2 flex-grow">
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center gap-3 p-3 transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center gap-3 p-3 transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Market Analysis</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center gap-3 p-3 transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined">location_on</span>
+<span class="font-label-md text-label-md">Site Selection</span>
+</a>
+</li>
+<li>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center gap-3 p-3 transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+</li>
+<li>
+<!-- Active State Example (Assuming this page falls under a setup/insights flow, though not explicitly listed, we'll keep it default for now or highlight if it was 'Settings') -->
+<a class="bg-primary-container text-on-primary-container rounded-lg font-bold flex items-center gap-3 p-3 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+</li>
+</ul>
+<div class="mt-auto pt-md border-t border-outline-variant/20 flex flex-col gap-2">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center gap-3 p-3 transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-lg flex items-center gap-3 p-3 transition-all hover:bg-surface-container-highest" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 w-full md:ml-64 p-margin-mobile md:p-gutter max-w-container-max mx-auto flex flex-col gap-lg">
+<!-- Header Section with Progress -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md pt-4 md:pt-0">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Setup Assistant</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">Launch Readiness</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">Complete these essential steps to ensure your business is legally formed, compliant, and operationally ready for opening day.</p>
+</div>
+<!-- Progress Ring Component -->
+<div class="glass-panel p-4 rounded-xl flex items-center gap-4 shadow-sm self-start md:self-auto border border-surface-variant">
+<div class="relative w-20 h-20">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<!-- Background circle -->
+<circle class="text-surface-variant stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-width="8"></circle>
+<!-- Progress circle -->
+<circle class="text-primary-container progress-ring__circle stroke-current" cx="50" cy="50" fill="transparent" r="40" stroke-dasharray="251.2" stroke-dashoffset="87.92" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center flex-col">
+<span class="font-headline-md text-headline-md text-primary-container">65%</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">On Track</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">12 of 18 tasks</span>
+</div>
+</div>
+</header>
+<!-- Bento Grid Layout for Checklist Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column (Wider for main tasks) -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Section 1: Formation -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-surface-variant bg-surface-bright flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">corporate_fare</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Legal Formation</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Establish your business entity and core accounts.</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full">3/3 Done</span>
+</div>
+<div class="flex flex-col">
+<!-- Task Item (Completed) -->
+<label class="flex items-start gap-4 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer opacity-60">
+<input checked="" class="custom-checkbox mt-1" disabled="" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-on-surface line-through">Register LLC with State</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Articles of Organization filed on Oct 12.</p>
+</div>
+</label>
+<!-- Task Item (Completed) -->
+<label class="flex items-start gap-4 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer opacity-60">
+<input checked="" class="custom-checkbox mt-1" disabled="" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-on-surface line-through">Obtain EIN from IRS</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Federal Tax ID received.</p>
+</div>
+</label>
+<!-- Task Item (Completed) -->
+<label class="flex items-start gap-4 p-4 checklist-item-hover cursor-pointer opacity-60">
+<input checked="" class="custom-checkbox mt-1" disabled="" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-on-surface line-through">Open Business Bank Account</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Initial deposit confirmed at Chase Business.</p>
+</div>
+</label>
+</div>
+</section>
+<!-- Section 2: Permits & Compliance -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-surface-variant bg-surface-bright flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Permits &amp; Compliance</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Local licensing required for physical operations.</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full">1/4 Done</span>
+</div>
+<div class="flex flex-col">
+<!-- Task Item -->
+<label class="flex items-start gap-4 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer">
+<input class="custom-checkbox mt-1" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">General Business License</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container/50 px-2 py-0.5 rounded">Action Required</span>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Apply via City Hall portal. Requires signed lease agreement.</p>
+</div>
+</label>
+<!-- Task Item -->
+<label class="flex items-start gap-4 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer">
+<input class="custom-checkbox mt-1" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-on-surface font-medium">Health Department Permit</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Schedule preliminary inspection for prep area.</p>
+</div>
+</label>
+<!-- Task Item -->
+<label class="flex items-start gap-4 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer">
+<input class="custom-checkbox mt-1" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-on-surface font-medium">Signage Permit</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Submit exterior design mockups to zoning board.</p>
+</div>
+</label>
+<!-- Task Item (Completed) -->
+<label class="flex items-start gap-4 p-4 checklist-item-hover cursor-pointer opacity-60">
+<input checked="" class="custom-checkbox mt-1" disabled="" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-md text-label-md text-on-surface line-through">Sales Tax Permit</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">State Department of Revenue registration complete.</p>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column (Narrower for supporting info/secondary tasks) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Section 3: Insurance -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<div class="p-5 border-b border-surface-variant bg-surface-bright flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/20 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">shield</span>
+</div>
+<h2 class="font-headline-md text-label-md font-semibold text-on-surface">Insurance Coverage</h2>
+</div>
+<div class="flex flex-col">
+<label class="flex items-start gap-3 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer">
+<input class="custom-checkbox mt-0.5" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-on-surface">General Liability</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-4 border-b border-surface-variant checklist-item-hover cursor-pointer">
+<input class="custom-checkbox mt-0.5" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-on-surface">Workers' Compensation</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-4 checklist-item-hover cursor-pointer opacity-60">
+<input checked="" class="custom-checkbox mt-0.5" disabled="" type="checkbox"/>
+<div class="flex-1">
+<span class="font-label-sm text-label-sm text-on-surface line-through">Commercial Property</span>
+</div>
+</label>
+</div>
+</section>
+<!-- Section 4: Software Stack -->
+<section class="bg-surface-container-lowest rounded-xl border border-surface-variant shadow-sm overflow-hidden">
+<div class="p-5 border-b border-surface-variant bg-surface-bright flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">devices</span>
+</div>
+<h2 class="font-headline-md text-label-md font-semibold text-on-surface">Software &amp; Systems</h2>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant pl-11">Configure your operational tools.</p>
+</div>
+<div class="flex flex-col p-2 gap-2">
+<!-- Bento style sub-cards for software -->
+<div class="bg-surface-container rounded-lg p-3 flex items-center justify-between border border-transparent hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-white rounded shadow-sm flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-sm">point_of_sale</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-medium">POS System</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant">Square / Toast</p>
+</div>
+</div>
+<button class="text-primary hover:text-primary-container transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+<div class="bg-surface-container rounded-lg p-3 flex items-center justify-between border border-transparent hover:border-outline-variant transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-white rounded shadow-sm flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-sm">account_balance_wallet</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface font-medium">Accounting</p>
+<p class="font-label-sm text-[10px] text-on-surface-variant">QuickBooks</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-tertiary text-sm">check_circle</span>
+</div>
+</div>
+</section>
+<!-- Insight Card -->
+<div class="rounded-xl p-5 border border-secondary-fixed/50 relative overflow-hidden" style="background: linear-gradient(135deg, rgba(110,86,207,0.05) 0%, rgba(110,86,207,0.15) 100%);">
+<div class="flex items-center gap-2 mb-3 relative z-10">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="font-label-md text-label-md font-semibold text-secondary">AI Recommendation</h3>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant relative z-10">Based on your location in downtown, expect permit approval times to take approximately <strong>14-21 days</strong> longer than average. Submit Health Dept paperwork this week to stay on schedule.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto border-t border-outline-variant/30 mt-auto md:ml-64 bg-surface-container-lowest dark:bg-surface-dim">
+<p class="font-label-sm text-label-sm text-outline mb-4 md:mb-0">© 2024 LocalEdge AI. All rights reserved.</p>
+<ul class="flex flex-wrap gap-4 justify-center">
+<li><a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Privacy</a></li>
+<li><a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Terms</a></li>
+<li><a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Sitemap</a></li>
+<li><a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">Twitter</a></li>
+<li><a class="font-label-sm text-label-sm text-outline hover:text-primary-container transition-colors duration-200" href="#">LinkedIn</a></li>
+</ul>
+</footer>
+</body></html>

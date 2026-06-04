@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brand Positioning Engine | LocalEdge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#f7fff2",
+                        "secondary-fixed": "#e6deff",
+                        "surface-container": "#f0edec",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c1c6d7",
+                        "outline": "#717786",
+                        "on-secondary-container": "#300491",
+                        "surface-variant": "#e5e2e1",
+                        "on-surface-variant": "#414755",
+                        "on-error-container": "#93000a",
+                        "secondary": "#6249c2",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#00531c",
+                        "on-secondary-fixed": "#1d0061",
+                        "tertiary-container": "#008733",
+                        "surface-container-high": "#ebe7e7",
+                        "primary-container": "#0070eb",
+                        "on-primary-fixed": "#001a41",
+                        "primary-fixed": "#d8e2ff",
+                        "background": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-dim": "#dcd9d9",
+                        "primary": "#0058bc",
+                        "tertiary-fixed": "#72fe88",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#002107",
+                        "tertiary": "#006b27",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#9a83ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1b1b",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#4a2ea9",
+                        "tertiary-fixed-dim": "#53e16f",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#005bc1",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "inverse-primary": "#adc6ff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "surface-bright": "#fcf9f8",
+                        "secondary-fixed-dim": "#cbbeff",
+                        "surface": "#fcf9f8",
+                        "ai-accent": "#6E56CF"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "xl": "80px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-xl": ["Inter", "sans-serif"],
+                        "label-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "display-lg-mobile": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    },
+                    boxShadow: {
+                        'glass': '0px 4px 20px rgba(0, 0, 0, 0.03)',
+                        'float': '0px 8px 30px rgba(0, 88, 188, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: #ffffff;
+            border: 1px solid #F2F2F2;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+            border-radius: 0.75rem;
+        }
+        .ai-gradient-bg {
+            background: linear-gradient(135deg, rgba(110, 86, 207, 0.05) 0%, rgba(110, 86, 207, 0.01) 100%);
+        }
+        .ai-text-gradient {
+            background: linear-gradient(135deg, #6E56CF, #9a83ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e5e2e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container flex h-screen">
+<!-- SideNavBar (Desktop) -->
+<nav class="bg-surface border-r border-outline-variant/20 h-screen w-64 flex-col hidden md:flex fixed left-0 top-0 z-40 p-sm shrink-0">
+<div class="mb-lg px-sm pt-sm">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface mb-xs tracking-tight">LocalEdge<br/>Intelligence</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70 uppercase tracking-widest">Enterprise Tier</p>
+</div>
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg mb-lg hover:bg-surface-tint transition-colors flex items-center justify-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Project
+        </button>
+<ul class="flex flex-col gap-xs flex-grow">
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all hover:scale-[0.98] duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all hover:scale-[0.98] duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                    Market Analysis
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all hover:scale-[0.98] duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+                    Site Selection
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all hover:scale-[0.98] duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+                    Financials
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-all duration-150 ease-in-out font-label-md text-label-md shadow-sm" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    AI Insights
+                </a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant/20 pt-sm">
+<ul class="flex flex-col gap-xs">
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all hover:scale-[0.98] duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                        Settings
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all hover:scale-[0.98] duration-150 ease-in-out font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                        Support
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col h-screen overflow-hidden bg-background">
+<!-- Header -->
+<header class="h-20 flex items-center justify-between px-gutter border-b border-outline-variant/10 shrink-0 bg-surface/80 backdrop-blur-md sticky top-0 z-30">
+<div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-ai-accent">strategy</span>
+                    Brand Positioning Engine
+                </h2>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-2 bg-surface-container px-sm py-xs rounded-full">
+<span class="w-2 h-2 rounded-full bg-[#34C759]"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sync Active</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-gutter">
+<div class="max-w-container-max mx-auto space-y-md pb-xl">
+<!-- Intro / Context -->
+<div class="glass-card p-md bg-gradient-to-r from-surface to-surface-container-low border-l-4 border-l-ai-accent">
+<div class="flex items-start justify-between">
+<div class="max-w-3xl">
+<h3 class="font-headline-md text-headline-md mb-xs text-on-surface">Strategic Workspace: Project Alpha</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Based on your recent market analysis and target demographic data, the AI has generated a comprehensive brand positioning framework. Review and refine these elements to establish a distinct market presence.</p>
+</div>
+<button class="bg-primary/10 text-primary hover:bg-primary/20 px-sm py-xs rounded-lg font-label-md text-label-md transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                            Regenerate All
+                        </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md">
+<!-- Primary Positioning (Spans 8 columns) -->
+<div class="md:col-span-8 glass-card p-md ai-gradient-bg flex flex-col">
+<div class="flex items-center justify-between mb-sm border-b border-outline-variant/10 pb-sm">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-ai-accent text-[18px]">adjust</span>
+                                Core Positioning Statement
+                            </h4>
+<span class="px-2 py-1 bg-secondary/10 text-secondary rounded text-[10px] font-bold uppercase tracking-wider">AI Generated</span>
+</div>
+<div class="flex-1 flex items-center justify-center py-lg">
+<p class="font-headline-xl text-headline-xl text-center leading-tight text-on-surface">
+                                "For <span class="text-primary border-b-2 border-primary/30 pb-1 cursor-pointer hover:border-primary transition-colors">urban millennials</span> seeking <span class="text-primary border-b-2 border-primary/30 pb-1 cursor-pointer hover:border-primary transition-colors">sustainable convenience</span>, our platform is the only <span class="text-primary border-b-2 border-primary/30 pb-1 cursor-pointer hover:border-primary transition-colors">local logistics solution</span> that delivers <span class="text-primary border-b-2 border-primary/30 pb-1 cursor-pointer hover:border-primary transition-colors">zero-emission immediacy</span>."
+                            </p>
+</div>
+<div class="flex justify-end gap-2 mt-auto">
+<button class="p-2 hover:bg-surface-variant rounded-full text-on-surface-variant transition-colors" title="Edit"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+<button class="p-2 hover:bg-surface-variant rounded-full text-on-surface-variant transition-colors" title="Copy"><span class="material-symbols-outlined text-[20px]">content_copy</span></button>
+</div>
+</div>
+<!-- Brand Archetype (Spans 4 columns) -->
+<div class="md:col-span-4 glass-card p-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-md">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider">Brand Archetype</h4>
+<span class="material-symbols-outlined text-outline-variant">psychology</span>
+</div>
+<div class="text-center mb-md">
+<div class="w-24 h-24 mx-auto rounded-full bg-primary-container/20 flex items-center justify-center mb-sm shadow-inner">
+<span class="material-symbols-outlined text-[48px] text-primary" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<h5 class="font-headline-md text-headline-md font-bold text-on-surface">The Explorer</h5>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">Secondary: The Magician</p>
+</div>
+<div class="bg-surface-container-lowest p-sm rounded-lg border border-outline-variant/10 text-sm text-on-surface-variant">
+<strong>Trait Profile:</strong> Innovative, Restless, Authentic, Pioneering. Appeals to the desire for discovery and freedom from constraints.
+                        </div>
+</div>
+<!-- Unique Value Proposition (Spans 4 cols) -->
+<div class="md:col-span-4 glass-card p-md flex flex-col">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider mb-sm border-b border-outline-variant/10 pb-sm">Unique Value Prop (UVP)</h4>
+<div class="flex-1 flex items-center">
+<p class="font-body-lg text-body-lg text-on-surface font-medium leading-relaxed">
+                                Uncompromising speed meets absolute sustainability.
+                            </p>
+</div>
+<ul class="mt-sm space-y-2 font-label-sm text-label-sm text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#34C759]">check_circle</span> 100% Electric Fleet</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#34C759]">check_circle</span> Under 30-min Delivery</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-[#34C759]">check_circle</span> Transparent Pricing</li>
+</ul>
+</div>
+<!-- ERRC Grid (Spans 8 cols) -->
+<div class="md:col-span-8 glass-card p-md">
+<div class="flex items-center justify-between mb-sm">
+<h4 class="font-label-md text-label-md font-semibold text-on-surface uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-outline-variant">grid_view</span>
+                                ERRC Strategy Grid (Blue Ocean)
+                            </h4>
+<span class="px-2 py-1 bg-surface-container-high rounded text-[10px] font-bold uppercase tracking-wider text-on-surface-variant">Competitive Analysis</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-sm">
+<div class="p-sm bg-error-container/20 border border-error-container/50 rounded-lg">
+<h5 class="font-label-md text-label-md font-bold text-on-surface mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-error text-[18px]">delete</span> Eliminate</h5>
+<ul class="font-body-md text-body-md text-on-surface-variant list-disc list-inside opacity-80">
+<li>Hidden service fees</li>
+<li>Complex routing networks</li>
+<li>Fossil fuel dependency</li>
+</ul>
+</div>
+<div class="p-sm bg-surface-container border border-outline-variant/20 rounded-lg">
+<h5 class="font-label-md text-label-md font-bold text-on-surface mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-outline text-[18px]">arrow_downward</span> Reduce</h5>
+<ul class="font-body-md text-body-md text-on-surface-variant list-disc list-inside opacity-80">
+<li>Packaging waste</li>
+<li>Delivery radius</li>
+<li>Customer service bottlenecks</li>
+</ul>
+</div>
+<div class="p-sm bg-tertiary-container/10 border border-tertiary-container/30 rounded-lg">
+<h5 class="font-label-md text-label-md font-bold text-on-surface mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-tertiary text-[18px]">arrow_upward</span> Raise</h5>
+<ul class="font-body-md text-body-md text-on-surface-variant list-disc list-inside opacity-80">
+<li>Real-time tracking fidelity</li>
+<li>Courier compensation</li>
+<li>Local business integration</li>
+</ul>
+</div>
+<div class="p-sm bg-secondary-container/20 border border-secondary-container/50 rounded-lg">
+<h5 class="font-label-md text-label-md font-bold text-on-surface mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-secondary text-[18px]">add_circle</span> Create</h5>
+<ul class="font-body-md text-body-md text-on-surface-variant list-disc list-inside opacity-80">
+<li>Carbon offset gamification</li>
+<li>Direct-to-courier tipping UX</li>
+<li>Community impact dashboard</li>
+</ul>
+</div>
+</div>
+</div>
+</div> <!-- End Bento Grid -->
+</div>
+</div>
+</main>
+</body></html>

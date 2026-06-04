@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing Intelligence - LocalEdge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#f7fff2",
+                      "secondary-fixed": "#e6deff",
+                      "surface-container": "#f0edec",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c1c6d7",
+                      "outline": "#717786",
+                      "on-secondary-container": "#300491",
+                      "surface-variant": "#e5e2e1",
+                      "on-surface-variant": "#414755",
+                      "on-error-container": "#93000a",
+                      "secondary": "#6249c2",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#00531c",
+                      "on-secondary-fixed": "#1d0061",
+                      "tertiary-container": "#008733",
+                      "surface-container-high": "#ebe7e7",
+                      "primary-container": "#0070eb",
+                      "on-primary-fixed": "#001a41",
+                      "primary-fixed": "#d8e2ff",
+                      "background": "#fcf9f8",
+                      "on-surface": "#1c1b1b",
+                      "inverse-surface": "#313030",
+                      "surface-dim": "#dcd9d9",
+                      "primary": "#0058bc",
+                      "tertiary-fixed": "#72fe88",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-fixed": "#002107",
+                      "tertiary": "#006b27",
+                      "on-primary-fixed-variant": "#004493",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#9a83ff",
+                      "error": "#ba1a1a",
+                      "on-background": "#1c1b1b",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#4a2ea9",
+                      "tertiary-fixed-dim": "#53e16f",
+                      "on-primary-container": "#fefcff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#005bc1",
+                      "on-primary": "#ffffff",
+                      "surface-container-low": "#f6f3f2",
+                      "inverse-primary": "#adc6ff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-bright": "#fcf9f8",
+                      "secondary-fixed-dim": "#cbbeff",
+                      "surface": "#fcf9f8",
+                      "accent-purple": "#6E56CF"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px",
+                      "xl": "80px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid #F2F2F2;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+        }
+        .ai-mesh-bg {
+            background-color: #f8f6ff;
+            background-image: 
+                radial-gradient(at 10% 0%, hsla(252, 59%, 57%, 0.1) 0px, transparent 50%),
+                radial-gradient(at 90% 100%, hsla(213, 100%, 46%, 0.08) 0px, transparent 50%);
+        }
+        .graph-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease-out forwards;
+        }
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (from JSON, modified for Pricing context if it was in the list, but it's not. I will assume it's part of the app and keep it for the layout context, making Financials active based on Intent Fallback) -->
+<nav aria-label="Sidebar Navigation" class="h-screen w-64 flex-col hidden md:flex border-r border-outline-variant/20 flat no shadows bg-surface fixed left-0 top-0 z-40 p-sm">
+<div class="mb-lg px-sm pt-md">
+<h1 class="font-headline-md text-headline-md font-black text-on-surface tracking-tight">LocalEdge AI</h1>
+<p class="font-label-sm text-label-sm text-outline mt-xs">Enterprise Tier</p>
+</div>
+<div class="flex-1 space-y-xs">
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Market Analysis</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="location_on">location_on</span>
+<span class="font-label-md text-label-md">Site Selection</span>
+</a>
+<!-- Active State: Semantic Match for "Pricing" -> "Financials" -->
+<a class="flex items-center gap-sm px-sm py-sm bg-primary-container text-on-primary-container rounded-lg font-bold transition-all scale-95 duration-150 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="payments" data-weight="fill" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-label-md text-label-md">Financials</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all scale-95 duration-150 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-md text-label-md">AI Insights</span>
+</a>
+</div>
+<div class="mt-auto pt-md border-t border-outline-variant/20 space-y-xs">
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-sm py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</a>
+<div class="mt-md pt-sm px-sm">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    New Project
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-margin-mobile md:p-gutter max-w-container-max mx-auto w-full">
+<!-- Header -->
+<header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md border-b border-outline-variant/20 pb-md">
+<div>
+<div class="flex items-center gap-sm mb-xs">
+<span class="bg-secondary-fixed text-on-secondary-fixed px-sm py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+                        AI Optimized
+                    </span>
+<span class="text-outline font-label-sm text-label-sm">Project Alpha • Downtown Seattle</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Pricing Intelligence</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs max-w-2xl">Dynamic pricing models based on hyper-local competitor analysis and demand forecasting.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-low transition-colors">Export Report</button>
+<button class="px-md py-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-surface-tint transition-colors shadow-sm">Apply Strategy</button>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Primary Data -->
+<div class="lg:col-span-8 flex flex-col gap-gutter">
+<!-- Pricing Tiers Bento -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-sm">
+<!-- Budget -->
+<div class="glass-panel p-md rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Budget</span>
+<span class="material-symbols-outlined text-outline">arrow_downward</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">$45.00</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">per unit / mo</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20">
+<span class="text-[12px] text-tertiary font-medium">Capture 30% market share</span>
+</div>
+</div>
+<!-- Market Avg -->
+<div class="glass-panel p-md rounded-xl flex flex-col justify-between border-primary/20 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full"></div>
+<div>
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Market Avg</span>
+<span class="material-symbols-outlined text-primary">horizontal_rule</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-primary">$68.50</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">per unit / mo</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20">
+<span class="text-[12px] text-on-surface-variant font-medium">Optimal volume balance</span>
+</div>
+</div>
+<!-- Premium -->
+<div class="glass-panel p-md rounded-xl flex flex-col justify-between bg-surface-container-lowest">
+<div>
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Premium</span>
+<span class="material-symbols-outlined text-secondary">arrow_upward</span>
+</div>
+<div class="font-headline-md text-headline-md text-on-surface">$110.00</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1">per unit / mo</div>
+</div>
+<div class="mt-md pt-sm border-t border-outline-variant/20">
+<span class="text-[12px] text-secondary font-medium">Maximize margin top 10%</span>
+</div>
+</div>
+</div>
+<!-- Interactive Pricing Graph -->
+<div class="glass-panel p-md rounded-xl">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-label-md text-label-md font-semibold">Demand Elasticity vs. Revenue Potential</h3>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container-high rounded text-[11px] font-medium cursor-pointer">1M</span>
+<span class="px-2 py-1 bg-surface-container-highest rounded text-[11px] font-medium cursor-pointer">3M</span>
+<span class="px-2 py-1 bg-surface-container rounded text-[11px] font-medium text-outline cursor-pointer">6M</span>
+</div>
+</div>
+<div class="h-64 w-full relative bg-surface-bright rounded-lg border border-outline-variant/20 overflow-hidden flex items-end px-4 pb-8 pt-4">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none opacity-20">
+<div class="border-b border-outline-variant w-full h-0"></div>
+<div class="border-b border-outline-variant w-full h-0"></div>
+<div class="border-b border-outline-variant w-full h-0"></div>
+<div class="border-b border-outline-variant w-full h-0"></div>
+</div>
+<!-- Simulated SVG Line Chart -->
+<svg class="w-full h-full absolute inset-0 preserve-3d" preserveaspectratio="none" viewbox="0 0 100 100">
+<defs>
+<lineargradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0058bc" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#0058bc" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,80 Q20,70 40,40 T80,20 L100,30 L100,100 L0,100 Z" fill="url(#areaGradient)"></path>
+<path class="graph-line" d="M0,80 Q20,70 40,40 T80,20 L100,30" fill="none" stroke="#0058bc" stroke-linecap="round" stroke-width="2"></path>
+<!-- Competitor Average Line -->
+<path d="M0,50 L100,50" fill="none" stroke="#717786" stroke-dasharray="4,4" stroke-width="1"></path>
+</svg>
+<!-- Data Points -->
+<div class="absolute left-[40%] top-[40%] w-3 h-3 bg-primary rounded-full border-2 border-white shadow-sm transform -translate-x-1/2 -translate-y-1/2 cursor-pointer group">
+<div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-inverse-surface text-inverse-on-surface text-[10px] py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                                Optima: $68.50
+                            </div>
+</div>
+<!-- Axis Labels -->
+<div class="absolute bottom-2 left-4 text-[10px] text-outline">Lower Price</div>
+<div class="absolute bottom-2 right-4 text-[10px] text-outline">Higher Price</div>
+</div>
+</div>
+<!-- Competitor Pricing Distribution -->
+<div class="glass-panel p-md rounded-xl">
+<h3 class="font-label-md text-label-md font-semibold mb-md">Competitor Pricing Distribution</h3>
+<div class="space-y-sm">
+<!-- Row 1 -->
+<div class="flex items-center gap-md">
+<div class="w-24 font-label-sm text-label-sm text-on-surface-variant truncate">Competitor A</div>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-[20%] right-[40%] h-full bg-outline-variant/50 rounded-full"></div>
+<div class="absolute top-0 left-[35%] w-2 h-full bg-on-surface-variant rounded-full"></div>
+</div>
+<div class="w-16 text-right font-label-sm text-label-sm">$55 - $80</div>
+</div>
+<!-- Row 2 -->
+<div class="flex items-center gap-md">
+<div class="w-24 font-label-sm text-label-sm text-on-surface-variant truncate">Competitor B</div>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-[40%] right-[20%] h-full bg-outline-variant/50 rounded-full"></div>
+<div class="absolute top-0 left-[55%] w-2 h-full bg-on-surface-variant rounded-full"></div>
+</div>
+<div class="w-16 text-right font-label-sm text-label-sm">$70 - $95</div>
+</div>
+<!-- Row 3 -->
+<div class="flex items-center gap-md">
+<div class="w-24 font-label-sm text-label-sm text-on-surface-variant truncate">Your Target</div>
+<div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-[30%] right-[30%] h-full bg-primary/30 rounded-full"></div>
+<div class="absolute top-0 left-[45%] w-3 h-full bg-primary rounded-full shadow-[0_0_8px_rgba(0,88,188,0.5)]"></div>
+</div>
+<div class="w-16 text-right font-label-sm text-label-sm font-bold text-primary">$65 - $85</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: AI & Strategy -->
+<div class="lg:col-span-4 flex flex-col gap-gutter">
+<!-- Confidence Score -->
+<div class="glass-panel p-md rounded-xl flex items-center justify-between bg-surface-container-lowest border-t-4 border-t-tertiary">
+<div>
+<h3 class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-xs">AI Confidence Score</h3>
+<div class="flex items-baseline gap-2">
+<span class="font-display-lg text-display-lg text-on-surface">94</span>
+<span class="font-label-md text-label-md text-on-surface-variant">/ 100</span>
+</div>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-surface-container-high flex items-center justify-center relative">
+<!-- CSS Pie simulation for 94% -->
+<div class="absolute inset-0 rounded-full border-4 border-tertiary" style="clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 0%, 30% 0%);"></div>
+<span class="material-symbols-outlined text-tertiary">check_circle</span>
+</div>
+</div>
+<!-- AI Pricing Strategy Explanation -->
+<div class="ai-mesh-bg p-md rounded-xl border border-accent-purple/20 shadow-sm relative overflow-hidden">
+<div class="flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-accent-purple">auto_awesome</span>
+<h3 class="font-label-md text-label-md font-bold text-[#300491]">AI Strategy Rationale</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-sm">
+                        The recommended <strong>$68.50</strong> price point optimizes for immediate occupancy while leaving room for tier-based upselling. Local demand signals indicate a 12% tolerance for premium amenities.
+                    </p>
+<ul class="space-y-xs mt-md">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-accent-purple mt-1">trending_up</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">High local search volume for "premium access" validates higher base.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-accent-purple mt-1">group</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Competitor B is at 95% capacity, indicating unmet market demand.</span>
+</li>
+</ul>
+</div>
+<!-- Package Recommendations -->
+<div class="glass-panel p-md rounded-xl flex-1">
+<h3 class="font-label-md text-label-md font-semibold mb-md">Membership Structuring</h3>
+<div class="space-y-sm">
+<div class="p-sm border border-outline-variant/30 rounded-lg hover:border-primary/50 transition-colors cursor-pointer bg-surface">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Base Tier</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">60% Mix</span>
+</div>
+<div class="text-[12px] text-outline">Core access, standard hours. Matches market floor.</div>
+</div>
+<div class="p-sm border border-primary/50 rounded-lg bg-primary-fixed/20 cursor-pointer relative overflow-hidden">
+<div class="absolute right-0 top-0 bg-primary text-on-primary text-[9px] px-2 py-0.5 rounded-bl-lg font-bold uppercase">Recommended</div>
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm font-bold text-primary">Pro Tier</span>
+<span class="font-label-sm text-label-sm text-primary">30% Mix</span>
+</div>
+<div class="text-[12px] text-on-surface-variant">24/7 access, priority support. Drives highest LTV.</div>
+</div>
+<div class="p-sm border border-outline-variant/30 rounded-lg hover:border-secondary/50 transition-colors cursor-pointer bg-surface">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">Enterprise</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">10% Mix</span>
+</div>
+<div class="text-[12px] text-outline">Dedicated account management, custom reporting.</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

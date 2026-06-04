@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Business Idea Intake - LocalEdge AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary-container": "#f7fff2",
+                      "secondary-fixed": "#e6deff",
+                      "surface-container": "#f0edec",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c1c6d7",
+                      "outline": "#717786",
+                      "on-secondary-container": "#300491",
+                      "surface-variant": "#e5e2e1",
+                      "on-surface-variant": "#414755",
+                      "on-error-container": "#93000a",
+                      "secondary": "#6249c2",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed-variant": "#00531c",
+                      "on-secondary-fixed": "#1d0061",
+                      "tertiary-container": "#008733",
+                      "surface-container-high": "#ebe7e7",
+                      "primary-container": "#0070eb",
+                      "on-primary-fixed": "#001a41",
+                      "primary-fixed": "#d8e2ff",
+                      "background": "#fcf9f8",
+                      "on-surface": "#1c1b1b",
+                      "inverse-surface": "#313030",
+                      "surface-dim": "#dcd9d9",
+                      "primary": "#0058bc",
+                      "tertiary-fixed": "#72fe88",
+                      "primary-fixed-dim": "#adc6ff",
+                      "on-tertiary-fixed": "#002107",
+                      "tertiary": "#006b27",
+                      "on-primary-fixed-variant": "#004493",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#9a83ff",
+                      "error": "#ba1a1a",
+                      "on-background": "#1c1b1b",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-secondary-fixed-variant": "#4a2ea9",
+                      "tertiary-fixed-dim": "#53e16f",
+                      "on-primary-container": "#fefcff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#005bc1",
+                      "on-primary": "#ffffff",
+                      "surface-container-low": "#f6f3f2",
+                      "inverse-primary": "#adc6ff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "surface-bright": "#fcf9f8",
+                      "secondary-fixed-dim": "#cbbeff",
+                      "surface": "#fcf9f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "48px",
+                      "md": "24px",
+                      "xs": "4px",
+                      "sm": "12px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px",
+                      "xl": "80px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+                      "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                      "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; }
+        .glass-card {
+            background: #ffffff;
+            border: 1px solid #F2F2F2;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.03);
+        }
+        .input-focus-ring:focus {
+            border-color: #007AFF;
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+            outline: none;
+        }
+        /* Hide nav shell for this transactional wizard */
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col antialiased">
+<!-- Top Navigation (Transactional Mode - Minimal) -->
+<header class="w-full bg-surface/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/30 px-gutter h-16 flex items-center justify-between mx-auto max-w-container-max">
+<div class="font-headline-md text-headline-md font-bold text-primary">LocalEdge AI</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<main class="flex-grow flex flex-col items-center py-xl px-gutter max-w-container-max mx-auto w-full">
+<!-- Progress Header -->
+<div class="w-full max-w-2xl mb-lg">
+<h1 class="font-display-lg text-display-lg text-center mb-md">Define Your Vision</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant text-center mb-lg">Let's build the foundation for your next venture.</p>
+<!-- Progress Bar -->
+<div class="flex items-center justify-between mb-sm relative">
+<div class="absolute top-1/2 left-0 w-full h-1 bg-surface-variant -z-10 -translate-y-1/2 rounded-full"></div>
+<div class="absolute top-1/2 left-0 w-1/4 h-1 bg-primary -z-10 -translate-y-1/2 rounded-full transition-all duration-500"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md shadow-sm">1</div>
+<span class="font-label-sm text-label-sm text-primary">Concept</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-outline flex items-center justify-center font-label-md text-label-md">2</div>
+<span class="font-label-sm text-label-sm text-outline">Location</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-outline flex items-center justify-center font-label-md text-label-md">3</div>
+<span class="font-label-sm text-label-sm text-outline">Customer</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-outline flex items-center justify-center font-label-md text-label-md">4</div>
+<span class="font-label-sm text-label-sm text-outline">Budget</span>
+</div>
+</div>
+</div>
+<!-- Wizard Content Area -->
+<div class="w-full max-w-2xl glass-card rounded-xl p-md md:p-lg relative overflow-hidden">
+<!-- Subtle AI background glow -->
+<div class="absolute -top-32 -right-32 w-64 h-64 bg-secondary/10 rounded-full blur-3xl pointer-events-none"></div>
+<h2 class="font-headline-xl text-headline-xl mb-md">Step 1: The Concept</h2>
+<form class="space-y-md">
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface" for="biz-name">Business Name</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-sm font-body-md text-body-md text-on-surface input-focus-ring transition-all placeholder:text-outline/50" id="biz-name" placeholder="e.g. Artisanal Coffee Roasters" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface" for="biz-type">Industry / Type</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-sm font-body-md text-body-md text-on-surface input-focus-ring appearance-none transition-all" id="biz-type">
+<option disabled="" selected="" value="">Select an industry...</option>
+<option value="retail">Retail</option>
+<option value="fnb">Food &amp; Beverage</option>
+<option value="services">Professional Services</option>
+<option value="tech">Technology</option>
+</select>
+<span class="material-symbols-outlined absolute right-sm top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-md text-label-md text-on-surface" for="biz-desc">Description <span class="text-outline font-normal">(Optional)</span></label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-sm font-body-md text-body-md text-on-surface input-focus-ring transition-all resize-none placeholder:text-outline/50" id="biz-desc" placeholder="Briefly describe what makes your idea unique..." rows="4"></textarea>
+</div>
+<!-- AI Suggestion Chip -->
+<div class="bg-secondary/5 border border-secondary/20 rounded-lg p-sm flex items-start gap-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface mb-xs">Need help articulating?</p>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm">Enter a few keywords above, and our AI can help craft a compelling description.</p>
+</div>
+</div>
+<div class="pt-md mt-md border-t border-outline-variant/30 flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-lg py-sm rounded-lg hover:bg-primary/90 transition-colors shadow-sm flex items-center gap-xs" type="button">
+                        Continue
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</main>
+<!-- Footer (Minimal for Wizard) -->
+<footer class="w-full py-lg px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto border-t border-outline-variant/30 bg-surface-container-lowest text-secondary font-label-sm text-label-sm">
+<p class="text-outline">© 2024 LocalEdge AI. All rights reserved.</p>
+<div class="flex gap-md mt-sm md:mt-0">
+<a class="text-outline hover:text-primary-container transition-colors" href="#">Privacy</a>
+<a class="text-outline hover:text-primary-container transition-colors" href="#">Terms</a>
+</div>
+</footer>
+</body></html>
