@@ -14,7 +14,7 @@ export const handler: Handler = async (event) => {
   try {
     const jobId = crypto.randomUUID()
     const now = new Date().toISOString()
-    await setJob(jobId, { status: 'pending', createdAt: now, updatedAt: now }, event)
+    await setJob(jobId, { status: 'pending', createdAt: now, updatedAt: now })
     return { statusCode: 200, headers: corsHeaders, body: JSON.stringify({ jobId }) }
   } catch (e) {
     const message = e instanceof Error ? e.message : 'Failed to init job'
@@ -22,10 +22,7 @@ export const handler: Handler = async (event) => {
     return {
       statusCode: 500,
       headers: corsHeaders,
-      body: JSON.stringify({
-        error: message,
-        hint: 'Enable Netlify Blobs on your site, or set SITE_ID + NETLIFY_BLOB_STORE_TOKEN in env vars.',
-      }),
+      body: JSON.stringify({ error: message }),
     }
   }
 }

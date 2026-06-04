@@ -17,7 +17,7 @@ export const handler: Handler = async (event) => {
   }
 
   try {
-    const job = await getJob(jobId, event)
+    const job = await getJob(jobId)
     if (!job) {
       return {
         statusCode: 200,

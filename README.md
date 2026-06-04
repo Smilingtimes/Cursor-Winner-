@@ -33,6 +33,8 @@ npm run dev:netlify  # UI + functions at http://localhost:8888
 |----------|----------|-------------|
 | `PERPLEXITY_API_KEY` | Yes (live) | [Perplexity Agent API](https://docs.perplexity.ai/api-reference/agent-post) — `deep-research` preset |
 | `GOOGLE_MAPS_API_KEY` | Yes (live) | Server key: Geocoding, Places API |
+| `SITE_ID` | **Yes (live)** | Netlify → Site configuration → General → **Site ID** |
+| `NETLIFY_BLOB_STORE_TOKEN` | **Yes (live)** | [Personal access token](https://app.netlify.com/user/applications#personal-access-tokens) (Blobs scope) |
 | `VITE_GOOGLE_MAPS_API_KEY` | No | Same key, referrer-restricted for map embed |
 | `VITE_USE_MOCK` | No | `true` = skip APIs |
 
@@ -50,12 +52,11 @@ Enable in Google Cloud: **Geocoding API**, **Places API**, **Maps JavaScript API
 
 Open `https://YOUR-SITE.netlify.app/.netlify/functions/diagnostics` — checks API keys and Netlify Blobs read/write.
 
-If you see **"Failed to start research job"** / demo data mode:
+If you see **uncachedEdgeURL** or demo data mode:
 
-1. Visit `/diagnostics` and fix any `netlify_blobs: false` result
-2. Ensure **Netlify Blobs** is enabled for the site (Storage → Blobs)
-3. If Blobs still fail, add `SITE_ID` + `NETLIFY_BLOB_STORE_TOKEN` (personal access token with Blobs scope) in env vars
-4. Redeploy after env changes
+1. Add **`SITE_ID`** and **`NETLIFY_BLOB_STORE_TOKEN`** in Netlify env vars (required — not optional)
+2. Redeploy the site
+3. Visit `/.netlify/functions/diagnostics` — all checks must be `ok: true`
 
 ### Smoke test
 
