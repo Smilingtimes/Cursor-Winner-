@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Icon } from '@/components/ui/Icon'
 import { SectionHeader, GlassCard, PrimaryButton } from '@/components/ui/Primitives'
@@ -18,6 +18,17 @@ const decisionStyles: Record<string, string> = {
 export function SavedBusinesses() {
   const [items, setItems] = useState<SavedBusiness[]>(() => listSavedBusinesses())
   const navigate = useNavigate()
+
+  useEffect(() => {
+    const refresh = () => setItems(listSavedBusinesses())
+    refresh()
+    window.addEventListener('focus', refresh)
+    window.addEventListener('storage', refresh)
+    return () => {
+      window.removeEventListener('focus', refresh)
+      window.removeEventListener('storage', refresh)
+    }
+  }, [])
 
   const handleOpen = (id: string) => {
     if (openSavedBusiness(id)) navigate('/command-center')

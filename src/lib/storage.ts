@@ -16,13 +16,56 @@ export interface SavedBusiness {
   report: BusinessReport
 }
 
+// Write to both storages so the active report survives a browser/tab restart
+// (sessionStorage alone is cleared on close). Reads prefer sessionStorage, then
+// fall back to localStorage. All access is guarded for private-mode / quota errors.
+function setBoth(key: string, value: string) {
+  try {
+    sessionStorage.setItem(key, value)
+  } catch {
+    /* ignore */
+  }
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    /* ignore */
+  }
+}
+
+function getEither(key: string): string | null {
+  try {
+    const s = sessionStorage.getItem(key)
+    if (s) return s
+  } catch {
+    /* ignore */
+  }
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function removeBoth(key: string) {
+  try {
+    sessionStorage.removeItem(key)
+  } catch {
+    /* ignore */
+  }
+  try {
+    localStorage.removeItem(key)
+  } catch {
+    /* ignore */
+  }
+}
+
 export function saveIntake(intake: Intake) {
-  sessionStorage.setItem(INTAKE_KEY, JSON.stringify(intake))
+  setBoth(INTAKE_KEY, JSON.stringify(intake))
 }
 
 export function loadIntake(): Intake {
   try {
-    const raw = sessionStorage.getItem(INTAKE_KEY)
+    const raw = getEither(INTAKE_KEY)
     if (raw) return { ...defaultIntake, ...JSON.parse(raw) }
   } catch {
     /* ignore */
@@ -31,12 +74,12 @@ export function loadIntake(): Intake {
 }
 
 export function saveReport(report: BusinessReport) {
-  sessionStorage.setItem(REPORT_KEY, JSON.stringify(report))
+  setBoth(REPORT_KEY, JSON.stringify(report))
 }
 
 export function loadReport(): BusinessReport | null {
   try {
-    const raw = sessionStorage.getItem(REPORT_KEY)
+    const raw = getEither(REPORT_KEY)
     if (raw) return JSON.parse(raw) as BusinessReport
   } catch {
     /* ignore */
@@ -45,7 +88,7 @@ export function loadReport(): BusinessReport | null {
 }
 
 export function clearReport() {
-  sessionStorage.removeItem(REPORT_KEY)
+  removeBoth(REPORT_KEY)
 }
 
 export function listSavedBusinesses(): SavedBusiness[] {
@@ -71,13 +114,21 @@ export function saveBusiness(intake: Intake, report: BusinessReport): string {
     report,
   }
   const next = [entry, ...listSavedBusinesses()]
-  localStorage.setItem(SAVED_KEY, JSON.stringify(next))
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(next))
+  } catch {
+    /* ignore quota / private mode */
+  }
   return id
 }
 
 export function deleteSavedBusiness(id: string) {
   const next = listSavedBusinesses().filter((b) => b.id !== id)
-  localStorage.setItem(SAVED_KEY, JSON.stringify(next))
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(next))
+  } catch {
+    /* ignore */
+  }
 }
 
 /** Load a saved business into the active session so all pages render it. */
