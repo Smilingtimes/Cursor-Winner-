@@ -7,13 +7,15 @@ export function GlassCard({
   children,
   className = '',
   ai = false,
+  style,
 }: {
   children: ReactNode
   className?: string
   ai?: boolean
+  style?: React.CSSProperties
 }) {
   return (
-    <div className={`rounded-xl p-6 ${ai ? 'ai-gradient' : 'glass-panel'} ${className}`}>
+    <div className={`rounded-xl p-6 ${ai ? 'ai-gradient' : 'glass-panel'} ${className}`} style={style}>
       {children}
     </div>
   )
@@ -203,6 +205,65 @@ export function VerdictBadge({
       <span className="text-5xl font-black tracking-tight">{decision}</span>
       <span className="mt-2 text-xl font-semibold">{confidence}% Confidence</span>
     </motion.div>
+  )
+}
+
+export function ScoreBar({
+  label,
+  value,
+  invert = false,
+}: {
+  label: string
+  value: number
+  invert?: boolean
+}) {
+  const good = invert ? value <= 40 : value >= 70
+  const mid = invert ? value <= 60 : value >= 50
+  const color = good ? '#10B981' : mid ? '#F59E0B' : '#EF4444'
+  return (
+    <div>
+      <div className="mb-1 flex items-center justify-between text-sm">
+        <span className="font-medium text-on-surface-variant">{label}</span>
+        <span className="font-bold tabular-nums text-on-surface">{value}</span>
+      </div>
+      <div className="h-2 overflow-hidden rounded-full bg-surface-container-high">
+        <motion.div
+          className="h-full rounded-full"
+          style={{ background: color }}
+          initial={{ width: 0 }}
+          animate={{ width: `${value}%` }}
+          transition={{ duration: 0.6 }}
+        />
+      </div>
+    </div>
+  )
+}
+
+export function CitationList({ citations }: { citations?: { title: string; url: string }[] }) {
+  if (!citations || citations.length === 0) return null
+  return (
+    <GlassCard>
+      <h3 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-on-surface-variant">
+        <Icon name="link" size={16} />
+        Sources &amp; Evidence ({citations.length})
+      </h3>
+      <ol className="space-y-2">
+        {citations.map((c, i) => (
+          <li key={c.url} className="flex gap-2 text-sm">
+            <span className="font-semibold text-[#6E56CF]">[{i + 1}]</span>
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="truncate text-on-surface-variant underline-offset-2 hover:text-primary hover:underline"
+              title={c.url}
+            >
+              {c.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </GlassCard>
   )
 }
 

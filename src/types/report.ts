@@ -112,5 +112,22 @@ export interface BusinessReport {
     decision: 'GO' | 'PIVOT' | 'AVOID'
     confidence: number
     summary: string
+    reasons?: string[]
+    risks?: string[]
+    nextSteps?: string[]
   }
+  investorScores?: {
+    attractiveness: number
+    capitalEfficiency: number
+    scalability: number
+    risk: number
+    defensibility: number
+    summary: string
+  }
+  fundingAsk?: {
+    amount: string
+    use: string
+    milestones: string[]
+  }
+  citations?: { title: string; url: string }[]
 }

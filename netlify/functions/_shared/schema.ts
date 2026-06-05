@@ -128,5 +128,31 @@ export const reportSchema = z.object({
     decision: z.enum(['GO', 'PIVOT', 'AVOID']),
     confidence: z.number(),
     summary: z.string(),
+    reasons: z.array(z.string()).optional(),
+    risks: z.array(z.string()).optional(),
+    nextSteps: z.array(z.string()).optional(),
   }),
+  investorScores: z
+    .object({
+      attractiveness: z.number(),
+      capitalEfficiency: z.number(),
+      scalability: z.number(),
+      risk: z.number(),
+      defensibility: z.number(),
+      summary: z.string(),
+    })
+    .optional(),
+  fundingAsk: z
+    .object({
+      amount: z.string(),
+      use: z.string(),
+      milestones: z.array(z.string()),
+    })
+    .optional(),
+  citations: z
+    .array(z.object({ title: z.string(), url: z.string() }))
+    .optional(),
 })
+
+export type Report = z.infer<typeof reportSchema>
+export type PlaceInput = Report['places'][number]

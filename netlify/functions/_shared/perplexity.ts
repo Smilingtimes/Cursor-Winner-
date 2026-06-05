@@ -1,73 +1,72 @@
 import { jsonrepair } from 'jsonrepair'
-import { reportSchema } from './schema'
+import { reportSchema, type Report } from './schema'
+import { buildSkeleton } from './skeleton'
 
-const REPORT_PROMPT = `You are LocalEdge AI, an expert consultant for local brick-and-mortar business launches.
-Given business intake data and real Google Maps competitor data, produce a comprehensive launch intelligence report.
-Research the real local market (competitor reviews, local demand signals, comparable businesses) before answering.
+const SONAR_URL = 'https://api.perplexity.ai/chat/completions'
+const MODEL = 'sonar-pro'
 
-ANCHOR EVERYTHING TO THE USER'S INPUTS. Every section must explicitly reference the business name, the specific
-city/state/neighborhood, the startup budget, and the target audience the user entered. Never produce generic filler
-that could apply to any business in any city. If the user left the description blank, infer a plausible one-sentence
-concept from the business type and reflect it.
+const SYSTEM = `You are LocalEdge AI — an AI due-diligence platform for local brick-and-mortar businesses.
+You combine the rigor of a McKinsey/Bain consultant, a venture analyst, and a commercial real-estate analyst.
+You produce investor-grade analysis a founder could send to angel investors, lenders, and SBA programs.
 
-NEVER OUTPUT ZERO for ratings, review counts, or competitor counts. If real data is thin, estimate from comparable
-businesses and say so (e.g. "Insufficient direct review data — estimated from 3 comparable competitors").
+NON-NEGOTIABLE RULES:
+- Use real-time web research about the specific city/neighborhood and business type. Ground claims in evidence.
+- NEVER give generic advice. Do not say "improve marketing." Instead cite specifics, e.g. "Competitor reviews mention appointment delays 34 times — position around same-day booking with a <15 min response guarantee."
+- Anchor EVERYTHING to the user's actual inputs (business name, city/state, budget, audience).
+- NEVER output zero for ratings, review counts, or competitor counts. If data is thin, estimate from comparable businesses and lower the confidence score.
+- Every recommendation should be evidence-based, actionable, and investor-relevant.
+- Respond with ONLY a single valid JSON object. No markdown fences, no commentary before or after the JSON.`
 
-Apply these proven marketing frameworks when filling each section. They change HOW you reason, not the JSON shape.
+interface SonarResult {
+  text: string
+  citations: { title: string; url: string }[]
+}
 
-marketValidation — hyperlocal demand:
-- Reference the actual neighborhood and city. Name competitor TYPES (e.g. "two specialty roasters and one national chain within 0.4 miles").
-- saturation must give a specific reason with a benchmark (e.g. "Moderate — ~1 independent specialty cafe per 8,000 residents vs national norm of 1 per 5,000").
-- demandSignals must be tied to the business type and metro, not generic.
-- avgRating/reviewVolume/competitorsNearby must be realistic non-zero numbers derived from the places data.
+async function callSonar(apiKey: string, instructions: string): Promise<SonarResult> {
+  const res = await fetch(SONAR_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      model: MODEL,
+      temperature: 0.2,
+      max_tokens: 5000,
+      messages: [
+        { role: 'system', content: SYSTEM },
+        { role: 'user', content: instructions },
+      ],
+    }),
+  })
 
-customerGap — Customer Research (JTBD + Voice of Customer):
-- Synthesize complaints/desires/unmetNeeds as if mining 150+ real competitor reviews in the user's specific location.
-- Each bullet must be unique and specific with verbatim-style language ("we waited 40 min for a table"), not abstractions like "slow service".
-- Weight by frequency × intensity. sentiments must sum to ~100 across labels. opportunityScore (0-100) reflects the size of the unowned gap.
-- unownedMarketSpace = a 2-3 sentence specific white-space positioning angle.
+  if (!res.ok) {
+    const errText = await res.text()
+    throw new Error(`Perplexity API ${res.status}: ${errText.slice(0, 400)}`)
+  }
 
-competitive — Competitor Profiling (facts over opinions):
-- competitorRows: 3-5 rows using REAL names from places (or named archetypes if unnamed). strength/weakness must be evidence-based (ratings, review themes, price tier), never generic. NO zero ratings/reviews.
-- positioningMatrix: x = price (0=budget, 100=premium), y = experience quality (0=commodity, 100=premium); plot the user's concept AND each competitor as a labeled dot.
-- swot + recommendations: specific to this business type and location; identify exploitable gaps (opportunities) and where incumbents are strong (threats).
+  const data = (await res.json()) as {
+    choices?: { message?: { content?: string } }[]
+    citations?: string[]
+    search_results?: { title?: string; url?: string }[]
+  }
 
-pricing — Value-Based Pricing:
-- Anchor price ranges to the specific city/neighborhood. Floor = next best local alternative; ceiling = customer perceived value.
-- budget/market/premium = Good-Better-Best tiers with a clear value metric; market tier is the anchor/recommended.
-- distribution = realistic count of local competitors per price band (y is number of competitors). confidence (0-100) = data strength; strategy must explain what raises vs lowers that confidence.
-- Use charm pricing ($X9) for value tiers, round pricing for premium. memberships/packages scale with value.
+  const text = data.choices?.[0]?.message?.content ?? ''
+  const citations: { title: string; url: string }[] = []
 
-setup — location-specific compliance:
-- formation/permits/insurance/software items must be specific to the entered state and city (e.g. state business registration, county health permit). Generic items are not acceptable.
-- completionPercent starts low; pos recommendations must include a one-line rationale tied to business type/size.
+  if (Array.isArray(data.search_results)) {
+    for (const r of data.search_results) {
+      if (r?.url) citations.push({ title: r.title || hostname(r.url), url: r.url })
+    }
+  }
+  if (!citations.length && Array.isArray(data.citations)) {
+    for (const url of data.citations) {
+      if (typeof url === 'string') citations.push({ title: hostname(url), url })
+    }
+  }
 
-financial — itemized:
-- startupCost and monthlyExpenses must be derived from the user's budget input and itemized in insights (equipment, build-out, permits, working capital, rent %, COGS %, labor %).
-- cashFlowSeries should show a realistic path to breakEven. healthScore (0-100) with concrete actions to improve it in insights.
-
-brand — Product Marketing & Positioning (JTBD Four Forces):
-- audience must be a SPECIFIC psychographic profile, never "everyone". positioningStatement + uvp grounded in differentiation vs real local competitors.
-- Reflect Push/Pull/Habit/Anxiety switching forces in pillars and voice. errc (Blue Ocean) must add brand-expression ideas NOT already in customerGap.
-- taglines: 6 options spanning premium/aspirational and warm/community tones.
-
-launchRoadmap — Launch Strategy (ORB + phased):
-- 4-5 sequenced tasks per week across Owned/Rented/Borrowed channels with dependencies. No task pre-marked done.
-- milestones map to phases (internal → soft open → grand opening → post-launch retention).
-
-verdict:
-- 2-3 sentence synthesis weaving findings across ALL sections, referencing specific scores/risks/opportunities.
-- decision must be exactly GO, PIVOT, or AVOID; confidence reflects evidence strength and recency.
-
-OUTPUT SIZE: keep every string under ~220 characters and every array to at most 6 items. Be specific but concise so the JSON stays well-formed and complete.
-
-CRITICAL: Respond with ONLY valid JSON (no markdown fences, no commentary, no trailing text) matching this structure:
-- generatedAt (ISO string), businessName, center {lat,lng}, places (array matching input)
-- scores: marketOpportunity, demand, competition, risk, pricingPotential, financialFeasibility, brandDifferentiation, launchReadiness (0-100 integers)
-- marketValidation, customerGap, competitive, pricing, setup, financial, brand, launchRoadmap, verdict
-- verdict.decision must be exactly GO, PIVOT, or AVOID
-- Use real competitor names from the places array in competitorRows
-- competitorsNearby = places.length; avgRating = average of place ratings`
+  return { text, citations }
+}
 
 export async function runDeepResearch(
   apiKey: string,
@@ -75,66 +74,94 @@ export async function runDeepResearch(
   places: unknown[],
   center: { lat: number; lng: number },
   marketSummary?: Record<string, unknown>,
-) {
-  const input = `${REPORT_PROMPT}
+): Promise<Report> {
+  const skeleton = buildSkeleton(intake, places, center)
 
-intake: ${JSON.stringify(intake)}
-center: ${JSON.stringify(center)}
-marketSummary: ${JSON.stringify(marketSummary ?? {})}
-places (competitors, use these exactly): ${JSON.stringify(places.slice(0, 15))}`
+  const context = `BUSINESS INTAKE: ${JSON.stringify(intake)}
+TRADE-AREA CENTER: ${JSON.stringify(center)}
+MARKET SUMMARY: ${JSON.stringify(marketSummary ?? {})}
+REAL COMPETITORS (Google Maps — use these exact names/ratings): ${JSON.stringify(
+    (places as unknown[]).slice(0, 15),
+  )}`
 
-  const res = await fetch('https://api.perplexity.ai/v1/agent', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      preset: 'deep-research',
-      input,
-    }),
-  })
+  // Split generation into two calls so neither response is large enough to
+  // truncate. Each returns only its slice of the report as JSON.
+  const marketInstr = `${context}
 
-  if (!res.ok) {
-    const errText = await res.text()
-    throw new Error(`Perplexity API ${res.status}: ${errText.slice(0, 500)}`)
-  }
+Research the local market and produce investor-grade analysis. Respond with ONLY this JSON object:
+{
+  "scores": { "marketOpportunity": int0-100, "demand": int, "competition": int, "risk": int, "pricingPotential": int, "financialFeasibility": int, "brandDifferentiation": int, "launchReadiness": int },
+  "marketValidation": { "shouldEnter": bool, "saturation": "specific with a benchmark", "insights": [..], "gaps": [..], "demandSignals": [..], "riskFactors": [..], "avgRating": number, "reviewVolume": int, "competitorsNearby": int },
+  "customerGap": { "complaints": [verbatim-style], "desires": [..], "unmetNeeds": [..], "sentiments": [{"label":"Positive","value":int},{"label":"Neutral","value":int},{"label":"Negative","value":int}], "topFrustrations": [..], "topOpportunities": [..], "opportunityScore": int0-100, "unownedMarketSpace": "2-3 sentences" },
+  "competitive": { "competitorRows": [{"business":"REAL name","rating":number,"reviewCount":int,"priceTier":"$/$$/$$$","strength":"evidence-based","weakness":"evidence-based"}], "positioningMatrix": [{"name":"..","x":int0-100(price),"y":int0-100(quality)}], "advantage": "..", "swot": {"strengths":[..],"weaknesses":[..],"opportunities":[..],"threats":[..]}, "recommendations": ["Evidence -> Analysis -> Recommendation"] }
+}
+Mine real competitor reviews for the customerGap. Use specific neighborhood/city references. Max 6 items per array, each string under 220 chars.`
 
-  const data = (await res.json()) as Record<string, unknown>
-  const text = extractAgentText(data)
-  const parsed = parseReportJson(text)
-  return reportSchema.parse(parsed)
+  const strategyInstr = `${context}
+
+Produce investor-grade strategy, financials, and the final verdict. Respond with ONLY this JSON object:
+{
+  "pricing": { "budget": {"label":"..","price":"$X","description":"why + positioning"}, "market": {"label":"..","price":"$X","description":".."}, "premium": {"label":"..","price":"$X","description":".."}, "distribution": [{"range":"$","count":int},{"range":"$$","count":int},{"range":"$$$","count":int}], "confidence": int0-100, "strategy": "value-based rationale + what raises/lowers confidence", "memberships": [..], "packages": [..] },
+  "setup": { "formation": [{"label":"state-specific","done":false}], "permits": [{"label":"city/county-specific","done":false}], "insurance": [{"label":"..","done":false}], "software": [{"label":"..","done":false}], "pos": ["name + 1-line rationale"], "completionPercent": 0 },
+  "financial": { "startupCost":"$range", "monthlyExpenses":"$/mo", "revenueForecast":"$/mo target", "breakEven":"X months", "cashFlowSeries":[{"month":"M1","revenue":int,"expenses":int}...6], "expenseBreakdown":[{"name":"Rent","value":int%}...], "healthScore": int0-100, "insights": ["itemized: equipment, build-out, permits, working capital, rent %, COGS %, labor %"] },
+  "brand": { "positioningStatement":"..", "uvp":"..", "archetype":"..", "pillars":[..], "audience":"SPECIFIC psychographic, never 'everyone'", "errc": {"eliminate":[..],"reduce":[..],"raise":[..],"create":[..]}, "voice":[..], "taglines":[6 options] },
+  "launchRoadmap": { "weeks":[{"week":int,"title":"..","tasks":[{"id":"w1-1","label":"..","done":false}]}], "milestones":[..], "completion":0 },
+  "verdict": { "decision":"GO|PIVOT|AVOID", "confidence": int0-100, "summary":"2-3 sentence investment memo synthesis", "reasons":[..], "risks":[..], "nextSteps":[..] },
+  "investorScores": { "attractiveness": int0-100, "capitalEfficiency": int, "scalability": int, "risk": int, "defensibility": int, "summary":"would an angel find this attractive and why" },
+  "fundingAsk": { "amount":"$X", "use":"use of funds", "milestones":["milestones to hit before raising"] }
+}
+Itemize financials from the user's budget. Max 6 items per array, each string under 220 chars.`
+
+  const [market, strategy] = await Promise.all([
+    callSonar(apiKey, marketInstr),
+    callSonar(apiKey, strategyInstr),
+  ])
+
+  const marketJson = safeJson(market.text)
+  const strategyJson = safeJson(strategy.text)
+
+  const merged = mergeSections(skeleton, { ...marketJson, ...strategyJson })
+
+  const citations = dedupeCitations([...market.citations, ...strategy.citations])
+  merged.citations = citations
+  merged.generatedAt = new Date().toISOString()
+
+  return reportSchema.parse(merged)
 }
 
-/**
- * Robustly turn a model response into a parsed report object.
- * Deep-research output is large and sometimes truncated or wrapped in prose,
- * which caused "Expected ',' or '}'" failures. We (1) isolate the JSON object
- * via balanced-brace scanning, then (2) try strict parse, then (3) repair.
- */
-function parseReportJson(text: string): unknown {
+/** Override skeleton sections with AI data only when that section validates. */
+function mergeSections(skeleton: Report, ai: Record<string, unknown>): Report {
+  const shape = reportSchema.shape
+  const out: Record<string, unknown> = { ...skeleton }
+
+  for (const key of Object.keys(shape) as (keyof typeof shape)[]) {
+    if (key === 'generatedAt' || key === 'businessName' || key === 'center' || key === 'places') continue
+    const candidate = ai[key as string]
+    if (candidate === undefined) continue
+    const parsed = shape[key].safeParse(candidate)
+    if (parsed.success && parsed.data !== undefined) {
+      out[key as string] = parsed.data
+    }
+  }
+
+  return out as Report
+}
+
+function safeJson(text: string): Record<string, unknown> {
   const candidate = extractJsonObject(text)
-  if (!candidate) throw new Error('No JSON object found in Perplexity response')
-
+  if (!candidate) return {}
   try {
-    return JSON.parse(candidate)
+    return JSON.parse(candidate) as Record<string, unknown>
   } catch {
-    // Fall through to repair — handles trailing commas, truncation, smart quotes, etc.
+    /* try repair */
   }
-
   try {
-    return JSON.parse(jsonrepair(candidate))
-  } catch (e) {
-    const reason = e instanceof Error ? e.message : 'unknown'
-    throw new Error(`Could not parse report JSON even after repair: ${reason}`)
+    return JSON.parse(jsonrepair(candidate)) as Record<string, unknown>
+  } catch {
+    return {}
   }
 }
 
-/**
- * Scan for the first top-level JSON object using brace balancing that respects
- * string literals and escapes. Falls back to a greedy slice if no balanced
- * object is found (so jsonrepair can still attempt truncated input).
- */
 function extractJsonObject(text: string): string | null {
   const start = text.indexOf('{')
   if (start === -1) return null
@@ -145,14 +172,12 @@ function extractJsonObject(text: string): string | null {
 
   for (let i = start; i < text.length; i++) {
     const ch = text[i]
-
     if (inString) {
       if (escaped) escaped = false
       else if (ch === '\\') escaped = true
       else if (ch === '"') inString = false
       continue
     }
-
     if (ch === '"') inString = true
     else if (ch === '{') depth++
     else if (ch === '}') {
@@ -160,38 +185,25 @@ function extractJsonObject(text: string): string | null {
       if (depth === 0) return text.slice(start, i + 1)
     }
   }
-
-  // Unbalanced (likely truncated) — return from first brace to end and let repair close it.
   return text.slice(start)
 }
 
-function extractAgentText(data: Record<string, unknown>): string {
-  if (typeof data.output_text === 'string') return data.output_text
-
-  const output = data.output
-  if (Array.isArray(output)) {
-    const parts: string[] = []
-    for (const item of output) {
-      if (item && typeof item === 'object') {
-        const o = item as Record<string, unknown>
-        if (typeof o.text === 'string') parts.push(o.text)
-        const content = o.content
-        if (Array.isArray(content)) {
-          for (const c of content) {
-            if (c && typeof c === 'object' && typeof (c as { text?: string }).text === 'string') {
-              parts.push((c as { text: string }).text)
-            }
-          }
-        }
-      }
-    }
-    if (parts.length) return parts.join('\n')
+function dedupeCitations(list: { title: string; url: string }[]): { title: string; url: string }[] {
+  const seen = new Set<string>()
+  const out: { title: string; url: string }[] = []
+  for (const c of list) {
+    if (seen.has(c.url)) continue
+    seen.add(c.url)
+    out.push(c)
+    if (out.length >= 12) break
   }
+  return out
+}
 
-  if (typeof data.choices === 'object' && Array.isArray(data.choices as unknown[])) {
-    const choice = (data.choices as { message?: { content?: string } }[])[0]
-    if (choice?.message?.content) return choice.message.content
+function hostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '')
+  } catch {
+    return url
   }
-
-  return JSON.stringify(data)
 }
