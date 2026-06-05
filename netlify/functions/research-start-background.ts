@@ -2,6 +2,11 @@ import type { Handler } from '@netlify/functions'
 import { setJob } from './_shared/jobs'
 import { runDeepResearch } from './_shared/perplexity'
 
+// Netlify background function: the `-background` filename suffix makes Netlify
+// invoke this asynchronously. It returns 202 to the caller immediately and may
+// run for up to 15 minutes, which deep research needs. The return value is
+// ignored — progress/results are written to Blobs via setJob and read by
+// research-status.
 export const handler: Handler = async (event) => {
   const now = new Date().toISOString()
 

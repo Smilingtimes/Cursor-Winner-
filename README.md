@@ -46,7 +46,7 @@ Enable in Google Cloud: **Geocoding API**, **Places API**, **Maps JavaScript API
 2. Netlify → **Add site** → Import from Git
 3. Build: `npm run build` · Publish: `dist` · Functions: `netlify/functions`
 4. Add env vars above
-5. `research-start` is a **background function** (up to ~15 min on paid plans)
+5. `research-start-background` is a **background function** (the `-background` filename suffix is what makes Netlify run it async, up to ~15 min on paid plans)
 
 ### Production diagnostic
 
@@ -70,7 +70,7 @@ If you see **uncachedEdgeURL** or demo data mode:
 Intake submit
   → maps-data (sync) — Google Geocoding + Nearby + Details
   → research-init (sync) — creates jobId in Netlify Blobs
-  → research-start (background) — Perplexity deep-research
+  → research-start-background (background) — Perplexity deep-research
   → research-status (poll) — returns pending | complete | error
 ```
 

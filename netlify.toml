@@ -6,9 +6,6 @@
 [functions]
   node_bundler = "esbuild"
 
-[functions.research-start]
-  background = true
-
 [dev]
   command = "npm run dev"
   targetPort = 5173

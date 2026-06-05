@@ -73,12 +73,12 @@ async function triggerBackgroundResearch(
   center: { lat: number; lng: number },
   marketSummary?: MapsDataResponse['marketSummary'],
 ): Promise<void> {
-  const res = await fetch(`${FN}/research-start`, {
+  const res = await fetch(`${FN}/research-start-background`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ jobId, intake, places, center, marketSummary }),
   })
-  // Background functions return 202; body may still parse
+  // Background functions return 202 immediately; body is empty
   if (!res.ok && res.status !== 202) {
     const err = await res.json().catch(() => ({}))
     throw new Error((err as { error?: string }).error ?? `Research start failed (${res.status})`)
