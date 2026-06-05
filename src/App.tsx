@@ -11,6 +11,7 @@ import { Financial } from '@/pages/Financial'
 import { Brand } from '@/pages/Brand'
 import { Roadmap } from '@/pages/Roadmap'
 import { CommandCenter } from '@/pages/CommandCenter'
+import { SavedBusinesses } from '@/pages/SavedBusinesses'
 import { SampleReportLoader } from '@/pages/SampleReportLoader'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/brand" element={<Brand />} />
           <Route path="/roadmap" element={<Roadmap />} />
           <Route path="/command-center" element={<CommandCenter />} />
+          <Route path="/saved" element={<SavedBusinesses />} />
           <Route path="/sample" element={<SampleReportLoader />} />
         </Routes>
       </AppShell>

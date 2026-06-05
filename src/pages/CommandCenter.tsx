@@ -4,7 +4,9 @@ import {
   RadarChart,
   PolarGrid,
   PolarAngleAxis,
+  PolarRadiusAxis,
   Radar,
+  Tooltip,
   ResponsiveContainer,
 } from 'recharts'
 import { useReport } from '@/hooks/useReport'
@@ -19,6 +21,7 @@ import {
   EmptyReport,
 } from '@/components/ui/Primitives'
 import { PrimaryButton } from '@/components/ui/Primitives'
+import { SaveBusinessButton } from '@/components/ui/SaveBusinessButton'
 
 export function CommandCenter() {
   const { report, refresh } = useReport()
@@ -62,6 +65,7 @@ export function CommandCenter() {
       <SectionHeader
         title="AI Executive Command Center"
         subtitle={`Strategic overview for ${report.businessName}`}
+        action={<SaveBusinessButton />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
@@ -78,10 +82,23 @@ export function CommandCenter() {
           <h3 className="mb-4 font-semibold">Performance Radar</h3>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
-              <RadarChart data={radar}>
+              <RadarChart data={radar} outerRadius="72%">
                 <PolarGrid stroke="#E5E7EB" />
-                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11 }} />
-                <Radar dataKey="score" stroke="#007AFF" fill="#007AFF" fillOpacity={0.35} />
+                <PolarAngleAxis dataKey="subject" tick={{ fontSize: 11, fill: '#6B7280' }} />
+                <PolarRadiusAxis domain={[0, 100]} tick={{ fontSize: 9, fill: '#9CA3AF' }} angle={90} />
+                <Tooltip
+                  contentStyle={{ borderRadius: 12, border: '1px solid #E5E7EB', fontSize: 12 }}
+                  formatter={(v) => [`${v}/100`, 'Score']}
+                />
+                <Radar
+                  name="Score"
+                  dataKey="score"
+                  stroke="#3B82F6"
+                  fill="#3B82F6"
+                  fillOpacity={0.35}
+                  strokeWidth={2}
+                  dot
+                />
               </RadarChart>
             </ResponsiveContainer>
           </div>

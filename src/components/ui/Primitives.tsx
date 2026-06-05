@@ -19,6 +19,15 @@ export function GlassCard({
   )
 }
 
+export function AiBadge({ label = 'AI Generated' }: { label?: string }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-[#6E56CF]/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-[#6E56CF] ring-1 ring-[#6E56CF]/20">
+      <Icon name="auto_awesome" size={13} filled />
+      {label}
+    </span>
+  )
+}
+
 export function SectionHeader({
   title,
   subtitle,
