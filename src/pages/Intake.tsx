@@ -22,6 +22,14 @@ export function IntakePage() {
   const update = (patch: Partial<Intake>) => setData((d) => ({ ...d, ...patch }))
   const progress = ((step + 1) / STEPS.length) * 100
   const places = mockPlaces(data)
+  // Center the preview map on the mock competitor cluster so the dots always
+  // render in view (live analysis geocodes the user's real city).
+  const previewCenter = places.length
+    ? {
+        lat: places.reduce((s, p) => s + p.lat, 0) / places.length,
+        lng: places.reduce((s, p) => s + p.lng, 0) / places.length,
+      }
+    : { lat: 40.7128, lng: -74.006 }
 
   const submit = async () => {
     setLoading(true)
@@ -117,7 +125,12 @@ export function IntakePage() {
                   <input type="range" min={1} max={25} value={data.radius} onChange={(e) => update({ radius: Number(e.target.value) })} className="mt-2 w-full" />
                   <p className="text-sm font-semibold text-primary">{data.radius} mi trade area</p>
                 </div>
-                <CompetitorMap places={places} center={{ lat: 30.2672, lng: -97.7431 }} />
+                <CompetitorMap places={places} center={previewCenter} />
+                <p className="-mt-2 text-xs text-on-surface-variant">
+                  Sample competitor density preview. Your live report geocodes{' '}
+                  {data.city ? `${data.city}${data.state ? `, ${data.state}` : ''}` : 'your city'} and
+                  pulls real competitors from Google Maps.
+                </p>
               </div>
             )}
             {step === 2 && (
