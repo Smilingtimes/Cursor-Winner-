@@ -32,7 +32,7 @@ async function callSonar(apiKey: string, instructions: string): Promise<SonarRes
     body: JSON.stringify({
       model: MODEL,
       temperature: 0.2,
-      max_tokens: 5000,
+      max_tokens: 6000,
       messages: [
         { role: 'system', content: SYSTEM },
         { role: 'user', content: instructions },
@@ -99,19 +99,17 @@ Mine real competitor reviews for the customerGap. Use specific neighborhood/city
 
   const strategyInstr = `${context}
 
-Produce investor-grade strategy, financials, and the final verdict. Respond with ONLY this JSON object:
+Produce investor-grade strategy and financials. Respond with ONLY this JSON object:
 {
   "pricing": { "budget": {"label":"..","price":"$X","description":"why + positioning"}, "market": {"label":"..","price":"$X","description":".."}, "premium": {"label":"..","price":"$X","description":".."}, "distribution": [{"range":"$","count":int},{"range":"$$","count":int},{"range":"$$$","count":int}], "confidence": int0-100, "strategy": "value-based rationale + what raises/lowers confidence", "memberships": [..], "packages": [..] },
   "setup": { "formation": [{"label":"state-specific","done":false}], "permits": [{"label":"city/county-specific","done":false}], "insurance": [{"label":"..","done":false}], "software": [{"label":"..","done":false}], "pos": ["name + 1-line rationale"], "completionPercent": 0 },
   "financial": { "startupCost":"$range", "monthlyExpenses":"$/mo", "revenueForecast":"$/mo target", "breakEven":"X months", "cashFlowSeries":[{"month":"M1","revenue":int,"expenses":int}...6], "expenseBreakdown":[{"name":"Rent","value":int%}...], "healthScore": int0-100, "insights": ["itemized: equipment, build-out, permits, working capital, rent %, COGS %, labor %"] },
   "brand": { "positioningStatement":"..", "uvp":"..", "archetype":"..", "pillars":[..], "audience":"SPECIFIC psychographic, never 'everyone'", "errc": {"eliminate":[..],"reduce":[..],"raise":[..],"create":[..]}, "voice":[..], "taglines":[6 options] },
-  "launchRoadmap": { "weeks":[{"week":int,"title":"..","tasks":[{"id":"w1-1","label":"..","done":false}]}], "milestones":[..], "completion":0 },
-  "verdict": { "decision":"GO|PIVOT|AVOID", "confidence": int0-100, "summary":"2-3 sentence investment memo synthesis", "reasons":[..], "risks":[..], "nextSteps":[..] },
-  "investorScores": { "attractiveness": int0-100, "capitalEfficiency": int, "scalability": int, "risk": int, "defensibility": int, "summary":"would an angel find this attractive and why" },
-  "fundingAsk": { "amount":"$X", "use":"use of funds", "milestones":["milestones to hit before raising"] }
+  "launchRoadmap": { "weeks":[EXACTLY 4 weeks, max 4 tasks each: {"week":int,"title":"..","tasks":[{"id":"w1-1","label":"..","done":false}]}], "milestones":[..], "completion":0 }
 }
-Itemize financials from the user's budget. Max 6 items per array, each string under 220 chars.`
+Itemize financials from the user's budget. Max 5 items per array, each string under 200 chars.`
 
+  // Run market + strategy in parallel, then synthesize the investment memo from their results.
   const [market, strategy] = await Promise.all([
     callSonar(apiKey, marketInstr),
     callSonar(apiKey, strategyInstr),
@@ -120,9 +118,30 @@ Itemize financials from the user's budget. Max 6 items per array, each string un
   const marketJson = safeJson(market.text)
   const strategyJson = safeJson(strategy.text)
 
-  const merged = mergeSections(skeleton, { ...marketJson, ...strategyJson })
+  const synthesis = buildSynthesisContext(marketJson, strategyJson)
+  const investmentInstr = `${context}
 
-  const citations = dedupeCitations([...market.citations, ...strategy.citations])
+ANALYSIS SO FAR (from your own market and strategy research):
+${synthesis}
+
+Now write the INVESTMENT MEMO synthesis. Respond with ONLY this JSON object:
+{
+  "verdict": { "decision":"GO|PIVOT|AVOID", "confidence": int0-100, "summary":"2-3 sentence memo weaving market, customer, financial, and competitive findings", "reasons":["evidence-based reasons for the decision"], "risks":["specific risks"], "nextSteps":["concrete actions before raising capital"] },
+  "investorScores": { "attractiveness": int0-100, "capitalEfficiency": int, "scalability": int, "risk": int, "defensibility": int, "summary":"would an angel find this attractive and why — specific" },
+  "fundingAsk": { "amount":"$X", "use":"use of funds", "milestones":["milestones to hit before raising"] }
+}
+Be specific and evidence-based. Max 5 items per array, each string under 220 chars.`
+
+  const investment = await callSonar(apiKey, investmentInstr)
+  const investmentJson = safeJson(investment.text)
+
+  const merged = mergeSections(skeleton, { ...marketJson, ...strategyJson, ...investmentJson })
+
+  const citations = dedupeCitations([
+    ...market.citations,
+    ...strategy.citations,
+    ...investment.citations,
+  ])
   merged.citations = citations
   merged.generatedAt = new Date().toISOString()
 
@@ -145,6 +164,28 @@ function mergeSections(skeleton: Report, ai: Record<string, unknown>): Report {
   }
 
   return out as Report
+}
+
+/** Compact summary of the market + strategy results to ground the investment memo. */
+function buildSynthesisContext(
+  market: Record<string, unknown>,
+  strategy: Record<string, unknown>,
+): string {
+  const parts: string[] = []
+  const scores = market.scores
+  if (scores) parts.push(`scores: ${JSON.stringify(scores)}`)
+  const mv = market.marketValidation as Record<string, unknown> | undefined
+  if (mv) parts.push(`saturation: ${mv.saturation}; shouldEnter: ${mv.shouldEnter}`)
+  const cg = market.customerGap as Record<string, unknown> | undefined
+  if (cg) parts.push(`opportunityScore: ${cg.opportunityScore}; unownedSpace: ${cg.unownedMarketSpace}`)
+  const fin = strategy.financial as Record<string, unknown> | undefined
+  if (fin)
+    parts.push(
+      `financial: startup ${fin.startupCost}, monthly ${fin.monthlyExpenses}, breakEven ${fin.breakEven}, health ${fin.healthScore}`,
+    )
+  const pr = strategy.pricing as Record<string, unknown> | undefined
+  if (pr) parts.push(`pricingConfidence: ${pr.confidence}`)
+  return parts.join('\n')
 }
 
 function safeJson(text: string): Record<string, unknown> {
