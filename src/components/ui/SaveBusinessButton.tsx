@@ -5,28 +5,43 @@ import { loadIntake, saveBusiness } from '@/lib/storage'
 
 export function SaveBusinessButton() {
   const { report } = useReport()
-  const [saved, setSaved] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle')
 
   if (!report) return null
 
-  const handleSave = () => {
-    saveBusiness(loadIntake(), report)
-    setSaved(true)
-    window.setTimeout(() => setSaved(false), 2200)
+  const handleSave = async () => {
+    if (status === 'saving') return
+    setStatus('saving')
+    try {
+      await saveBusiness(loadIntake(), report)
+      setStatus('saved')
+      window.setTimeout(() => setStatus('idle'), 2200)
+    } catch {
+      setStatus('idle')
+    }
   }
+
+  const saved = status === 'saved'
+  const saving = status === 'saving'
 
   return (
     <button
       type="button"
       onClick={handleSave}
-      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-sm transition-all ${
+      disabled={saving}
+      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold shadow-sm transition-all disabled:opacity-70 ${
         saved
           ? 'bg-[#10B981] text-white'
           : 'bg-surface-container text-on-surface ring-1 ring-outline-variant/30 hover:bg-surface-container-high'
       }`}
     >
-      <Icon name={saved ? 'check_circle' : 'bookmark_add'} size={18} filled={saved} />
-      {saved ? 'Saved' : 'Save Business'}
+      <Icon
+        name={saved ? 'check_circle' : saving ? 'progress_activity' : 'bookmark_add'}
+        size={18}
+        filled={saved}
+        className={saving ? 'animate-spin' : ''}
+      />
+      {saved ? 'Saved' : saving ? 'Saving…' : 'Save Business'}
     </button>
   )
 }

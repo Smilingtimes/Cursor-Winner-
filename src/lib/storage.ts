@@ -5,6 +5,8 @@ import { defaultIntake } from '@/types/intake'
 const INTAKE_KEY = 'localedge_intake'
 const REPORT_KEY = 'localedge_report'
 const SAVED_KEY = 'localedge_saved'
+const OWNER_KEY = 'localedge_owner'
+const SAVED_FN = '/.netlify/functions/saved'
 
 export interface SavedBusiness {
   id: string
@@ -12,8 +14,22 @@ export interface SavedBusiness {
   location: string
   decision: string
   savedAt: string
-  intake: Intake
-  report: BusinessReport
+  intake?: Intake
+  report?: BusinessReport
+}
+
+/** Stable per-browser id so each user sees their own saved businesses in Neon. */
+export function getOwnerId(): string {
+  try {
+    let id = localStorage.getItem(OWNER_KEY)
+    if (!id) {
+      id = crypto.randomUUID()
+      localStorage.setItem(OWNER_KEY, id)
+    }
+    return id
+  } catch {
+    return 'anon'
+  }
 }
 
 // Write to both storages so the active report survives a browser/tab restart
@@ -91,7 +107,7 @@ export function clearReport() {
   removeBoth(REPORT_KEY)
 }
 
-export function listSavedBusinesses(): SavedBusiness[] {
+function readLocalMirror(): SavedBusiness[] {
   try {
     const raw = localStorage.getItem(SAVED_KEY)
     if (raw) return JSON.parse(raw) as SavedBusiness[]
@@ -101,8 +117,28 @@ export function listSavedBusinesses(): SavedBusiness[] {
   return []
 }
 
-/** Persist the current report + intake as a saved business. Returns the new id. */
-export function saveBusiness(intake: Intake, report: BusinessReport): string {
+function writeLocalMirror(list: SavedBusiness[]) {
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify(list))
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
+
+/** List saved businesses from Neon; fall back to the local mirror on any error. */
+export async function listSavedBusinesses(): Promise<SavedBusiness[]> {
+  try {
+    const res = await fetch(`${SAVED_FN}?ownerId=${encodeURIComponent(getOwnerId())}`)
+    if (!res.ok) throw new Error(`status ${res.status}`)
+    const data = (await res.json()) as { businesses: SavedBusiness[] }
+    return data.businesses ?? []
+  } catch {
+    return readLocalMirror()
+  }
+}
+
+/** Persist the current report + intake to Neon (and mirror locally). Returns the id. */
+export async function saveBusiness(intake: Intake, report: BusinessReport): Promise<string> {
   const id = crypto.randomUUID()
   const entry: SavedBusiness = {
     id,
@@ -113,29 +149,56 @@ export function saveBusiness(intake: Intake, report: BusinessReport): string {
     intake,
     report,
   }
-  const next = [entry, ...listSavedBusinesses()]
+
+  // Always mirror locally first so the save survives even if the DB call fails.
+  writeLocalMirror([entry, ...readLocalMirror().filter((b) => b.id !== id)])
+
   try {
-    localStorage.setItem(SAVED_KEY, JSON.stringify(next))
+    await fetch(SAVED_FN, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ownerId: getOwnerId(), business: entry }),
+    })
   } catch {
-    /* ignore quota / private mode */
+    /* kept in local mirror */
   }
   return id
 }
 
-export function deleteSavedBusiness(id: string) {
-  const next = listSavedBusinesses().filter((b) => b.id !== id)
+export async function deleteSavedBusiness(id: string): Promise<void> {
+  writeLocalMirror(readLocalMirror().filter((b) => b.id !== id))
   try {
-    localStorage.setItem(SAVED_KEY, JSON.stringify(next))
+    await fetch(`${SAVED_FN}?ownerId=${encodeURIComponent(getOwnerId())}&id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    })
   } catch {
-    /* ignore */
+    /* mirror already updated */
   }
 }
 
 /** Load a saved business into the active session so all pages render it. */
-export function openSavedBusiness(id: string): boolean {
-  const found = listSavedBusinesses().find((b) => b.id === id)
-  if (!found) return false
-  saveIntake(found.intake)
-  saveReport(found.report)
-  return true
+export async function openSavedBusiness(id: string): Promise<boolean> {
+  try {
+    const res = await fetch(
+      `${SAVED_FN}?ownerId=${encodeURIComponent(getOwnerId())}&id=${encodeURIComponent(id)}`,
+    )
+    if (res.ok) {
+      const data = (await res.json()) as { business: SavedBusiness | null }
+      if (data.business?.intake && data.business?.report) {
+        saveIntake(data.business.intake)
+        saveReport(data.business.report)
+        return true
+      }
+    }
+  } catch {
+    /* fall back to local mirror */
+  }
+
+  const found = readLocalMirror().find((b) => b.id === id)
+  if (found?.intake && found?.report) {
+    saveIntake(found.intake)
+    saveReport(found.report)
+    return true
+  }
+  return false
 }

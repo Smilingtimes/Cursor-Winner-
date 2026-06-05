@@ -16,27 +16,34 @@ const decisionStyles: Record<string, string> = {
 }
 
 export function SavedBusinesses() {
-  const [items, setItems] = useState<SavedBusiness[]>(() => listSavedBusinesses())
+  const [items, setItems] = useState<SavedBusiness[]>([])
+  const [loading, setLoading] = useState(true)
   const navigate = useNavigate()
 
   useEffect(() => {
-    const refresh = () => setItems(listSavedBusinesses())
+    let active = true
+    const refresh = async () => {
+      const list = await listSavedBusinesses()
+      if (active) {
+        setItems(list)
+        setLoading(false)
+      }
+    }
     refresh()
     window.addEventListener('focus', refresh)
-    window.addEventListener('storage', refresh)
     return () => {
+      active = false
       window.removeEventListener('focus', refresh)
-      window.removeEventListener('storage', refresh)
     }
   }, [])
 
-  const handleOpen = (id: string) => {
-    if (openSavedBusiness(id)) navigate('/command-center')
+  const handleOpen = async (id: string) => {
+    if (await openSavedBusiness(id)) navigate('/command-center')
   }
 
-  const handleDelete = (id: string) => {
-    deleteSavedBusiness(id)
-    setItems(listSavedBusinesses())
+  const handleDelete = async (id: string) => {
+    await deleteSavedBusiness(id)
+    setItems(await listSavedBusinesses())
   }
 
   return (
@@ -46,7 +53,12 @@ export function SavedBusinesses() {
         subtitle="Your saved launch analyses. Open one to reload its full report."
       />
 
-      {items.length === 0 ? (
+      {loading ? (
+        <GlassCard className="py-16 text-center">
+          <Icon name="progress_activity" className="mx-auto mb-4 animate-spin text-4xl text-outline" />
+          <p className="text-on-surface-variant">Loading your saved businesses…</p>
+        </GlassCard>
+      ) : items.length === 0 ? (
         <GlassCard className="py-16 text-center">
           <Icon name="bookmarks" className="mx-auto mb-4 text-4xl text-outline" />
           <p className="text-on-surface-variant">
